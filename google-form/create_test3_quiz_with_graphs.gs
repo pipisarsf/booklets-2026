@@ -1,17 +1,9 @@
-// TEST 3 - Statistics with graphs (analyze images + optional upload)
+// TEST 3 - Statistics with graphs (charts generated inside Apps Script)
+// No Drive file IDs needed.
 // 1. script.google.com -> New project
-// 2. Delete Codigo.gs contents and paste THIS whole file
-// 3. Run createTest3QuizWithGraphs -> Authorize (Forms + Drive)
+// 2. Delete ALL of Codigo.gs and paste THIS whole file
+// 3. Run createTest3QuizWithGraphs -> Authorize
 // 4. Copy EDIT / RESPOND from the log
-//
-// Charts must stay in YOUR Google Drive (already uploaded):
-// - survey bar: 105LuQqzxPQsZLTJcY_wfwe6waTktGy6M
-// - line chart: 1-5J74nPYNakYKEgIUUg_sRvzvFuYWLED
-// - hours bar:  1Ge3ZJSkYu4Gll9N0Tw5f326fgzlnWJCb
-
-var CHART_SURVEY_ID_ = "105LuQqzxPQsZLTJcY_wfwe6waTktGy6M";
-var CHART_LINE_ID_ = "1-5J74nPYNakYKEgIUUg_sRvzvFuYWLED";
-var CHART_HOURS_ID_ = "1Ge3ZJSkYu4Gll9N0Tw5f326fgzlnWJCb";
 
 function createTest3QuizWithGraphs() {
   var form = FormApp.create('TEST 3 - Statistics with graphs (1st year)');
@@ -51,10 +43,10 @@ function createTest3QuizWithGraphs() {
   addMc_(form, 'Highest scoring session?', ['Rocket League (450)', 'Fall Guys (380)', 'Fortnite (250)', 'Minecraft (120)'], 'Rocket League (450)', 1);
   addMc_(form, 'Lowest scoring session?', ['Minecraft (120)', 'Roblox (250)', 'Fortnite (250)', 'Fall Guys (380)'], 'Minecraft (120)', 1);
   addMc_(form, 'How many more points in Rocket League (450) than Minecraft (120)?', ['330', '230', '450', '120'], '330', 2);
-  addMc_(form, "Points scored by Alex are...", ['Quantitative and discrete', 'Qualitative', 'Quantitative and continuous', 'Neither'], 'Quantitative and discrete', 1);
+  addMc_(form, 'Points scored by Alex are...', ['Quantitative and discrete', 'Qualitative', 'Quantitative and continuous', 'Neither'], 'Quantitative and discrete', 1);
 
   form.addSectionHeaderItem().setTitle('D) Analyze the BAR GRAPH - favorite game genres');
-  addChartImage_(form, CHART_SURVEY_ID_, 'Bar graph: favorite game genre survey');
+  addImageBlob_(form, buildSurveyBarChartBlob_(), 'Bar graph: favorite game genre survey');
   addMc_(form, 'Looking at the bar graph: how many students participated in total?', ['50', '45', '40', '55'], '50', 1);
   addMc_(form, 'Looking at the bar graph: which genre was MOST popular?', ['Sandbox', 'Action', 'RPG', 'Sports'], 'Sandbox', 1);
   addMc_(form, 'Looking at the bar graph: which genre was LEAST popular?', ['Sports', 'RPG', 'Battle Royale', 'Action'], 'Sports', 1);
@@ -62,7 +54,7 @@ function createTest3QuizWithGraphs() {
   addMc_(form, 'Looking at the bar graph: Battle Royale OR Sports - how many students?', ['12', '7', '5', '2'], '12', 2);
 
   form.addSectionHeaderItem().setTitle('E) Analyze the LINE GRAPH - subscribers');
-  addChartImage_(form, CHART_LINE_ID_, 'Line graph: subscriber count over 6 months');
+  addImageBlob_(form, buildSubscribersLineChartBlob_(), 'Line graph: subscriber count over 6 months');
   addMc_(form, 'Looking at the line graph: in which month were subscribers highest?', ['Jun', 'May', 'Jan', 'Mar'], 'Jun', 1);
   addMc_(form, 'Looking at the line graph: about how many subscribers in June?', ['410', '340', '260', '120'], '410', 1);
   addMc_(form, 'Looking at the line graph: the overall trend is...', ['Increasing', 'Decreasing', 'Constant', 'Impossible to tell'], 'Increasing', 1);
@@ -77,8 +69,11 @@ function createTest3QuizWithGraphs() {
   form.addSectionHeaderItem().setTitle(
     'Data to graph: Oliver 9h, Mia 5h, Lucas 8h, Zoe 6h. Draw a BAR GRAPH on paper (use a ruler), take a clear photo, and upload it.'
   );
-  // Show an example style chart (optional reference for axes idea - teacher can delete)
-  addChartImage_(form, CHART_HOURS_ID_, 'EXAMPLE only of a bar graph style (different data: Ben/Clara/Daniel/Emma). Draw YOUR graph for Oliver/Mia/Lucas/Zoe.');
+  addImageBlob_(
+    form,
+    buildHoursBarChartBlob_(),
+    'EXAMPLE only of bar graph style (different data: Ben/Clara/Daniel/Emma). Draw YOUR graph for Oliver/Mia/Lucas/Zoe.'
+  );
 
   try {
     var upload = form.addFileUploadItem();
@@ -87,7 +82,6 @@ function createTest3QuizWithGraphs() {
     Logger.log('File upload question added (manual grading).');
   } catch (err) {
     Logger.log('File upload not available on this account: ' + err);
-    Logger.log('Workaround: ask students to email/send the photo, or enable file upload in Google Workspace Forms.');
     addMc_(form, 'After drawing the Oliver/Mia/Lucas/Zoe bar graph on paper, who should have the tallest bar?', ['Oliver', 'Mia', 'Lucas', 'Zoe'], 'Oliver', 1);
   }
 
@@ -106,8 +100,72 @@ function addMc_(form, title, options, correct, points) {
   }));
 }
 
-function addChartImage_(form, fileId, title) {
+function addImageBlob_(form, blob, title) {
   var imageItem = form.addImageItem();
   imageItem.setTitle(title);
-  imageItem.setImage(DriveApp.getFileById(fileId).getBlob());
+  imageItem.setImage(blob);
+}
+
+function buildSurveyBarChartBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Genre')
+    .addColumn(Charts.ColumnType.NUMBER, 'Students')
+    .addRow('Sandbox', 18)
+    .addRow('Action', 12)
+    .addRow('RPG', 8)
+    .addRow('Battle Royale', 7)
+    .addRow('Sports', 5)
+    .build();
+  var chart = Charts.newBarChart()
+    .setDataTable(data)
+    .setTitle('Favorite game genre survey (50 students)')
+    .setXAxisTitle('Number of students')
+    .setYAxisTitle('Genre')
+    .setLegendPosition(Charts.Position.NONE)
+    .setDimensions(700, 420)
+    .build();
+  return chart.getAs('image/png').setName('survey_bar_chart.png');
+}
+
+function buildSubscribersLineChartBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Month')
+    .addColumn(Charts.ColumnType.NUMBER, 'Subscribers')
+    .addRow('Jan', 120)
+    .addRow('Feb', 180)
+    .addRow('Mar', 210)
+    .addRow('Apr', 260)
+    .addRow('May', 340)
+    .addRow('Jun', 410)
+    .build();
+  var chart = Charts.newLineChart()
+    .setDataTable(data)
+    .setTitle("Streamer subscriber count over 6 months")
+    .setXAxisTitle('Month')
+    .setYAxisTitle('Subscribers')
+    .setLegendPosition(Charts.Position.NONE)
+    .setDimensions(700, 420)
+    .setPointStyle(Charts.PointStyle.MEDIUM)
+    .build();
+  return chart.getAs('image/png').setName('subscribers_line_chart.png');
+}
+
+function buildHoursBarChartBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Friend')
+    .addColumn(Charts.ColumnType.NUMBER, 'Hours')
+    .addRow('Ben', 8)
+    .addRow('Clara', 6)
+    .addRow('Daniel', 7)
+    .addRow('Emma', 4)
+    .build();
+  var chart = Charts.newColumnChart()
+    .setDataTable(data)
+    .setTitle('EXAMPLE: weekend gaming hours (different data)')
+    .setXAxisTitle('Friend')
+    .setYAxisTitle('Hours')
+    .setLegendPosition(Charts.Position.NONE)
+    .setDimensions(700, 400)
+    .build();
+  return chart.getAs('image/png').setName('hours_bar_chart.png');
 }
