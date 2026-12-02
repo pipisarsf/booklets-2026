@@ -1,22 +1,22 @@
 /**
- * TEST 2 – Prime numbers / Factors / GCF / LCM (1st year)
+ * TEST 2 - Prime numbers / Factors / GCF / LCM - 1st year
  * Mixed quiz: multiple choice + short answers (final result).
  *
  * === CREATE (new form) ===
- * 1. https://script.google.com → New project
+ * 1. https://script.google.com -> New project
  * 2. Paste this file into Code.gs
  * 3. Also set appsscript.json scopes (see FIX SCOPES below) BEFORE first Run
- * 4. Run createTest2Quiz → copy EDIT / RESPOND from the log
+ * 4. Run createTest2Quiz -> copy EDIT / RESPOND from the log
  *
  * === FIX short-answer keys on an EXISTING form (your case) ===
  * Your form already exists. Do this once:
  * 1. In the Apps Script project: gear icon (Project settings)
- *    → enable "Show appsscript.json manifest file in editor"
+ *    -> enable "Show appsscript.json manifest file in editor"
  * 2. Open appsscript.json and replace it with the contents of
  *    google-form/appsscript.json (or the JSON block at the bottom of README_TEST2.md)
  * 3. Save. Put your form ID in EXISTING_FORM_ID_ below if needed
  *    (default is already set to the form you created).
- * 4. Select fixTest2ShortAnswerKeys → Run → Authorize again
+ * 4. Select fixTest2ShortAnswerKeys -> Run -> Authorize again
  *    (this time it must include Forms API / external request scopes)
  * 5. Log should say: Short-answer keys applied.
  *
@@ -24,11 +24,11 @@
  * https://docs.google.com/forms/d/1Czo0bgiBAg1EUnLhyhUX354ADr3idecEmX0AQm2QfNQ/edit
  */
 
-/** Form you already created — used by fixTest2ShortAnswerKeys() */
+/** Form you already created - used by fixTest2ShortAnswerKeys */
 var EXISTING_FORM_ID_ = '1Czo0bgiBAg1EUnLhyhUX354ADr3idecEmX0AQm2QfNQ';
 
 function createTest2Quiz() {
-  const title = 'TEST 2 – Prime Numbers, Factors, GCF & LCM (1st year)';
+  const title = 'TEST 2 - Prime Numbers, Factors, GCF & LCM (1st year)';
   const description =
     'Review / coloquio quiz based on Test 2 (regular + accommodations + make-up).\n' +
     'Topics: prime & composite, multiples & factors, divisibility, prime factorization, GCF, LCM.\n' +
@@ -127,7 +127,7 @@ function buildFormQuestions_(form) {
 function logAnswerKey_(jobs) {
   Logger.log('----- ANSWER KEY (short answers) -----');
   jobs.forEach(function (job, i) {
-    Logger.log((i + 1) + ') ' + job.title + ' → ' + job.answers.join(' | '));
+    Logger.log((i + 1) + ') ' + job.title + ' -> ' + job.answers.join(' | '));
   });
 }
 
@@ -429,9 +429,9 @@ const QUESTIONS_ = [
     "help": "Preferred: 2^3 x 5   Also accepted: 2 x 2 x 2 x 5",
     "answers": [
       "2^3 x 5",
-      "2^3 × 5",
+      "2^3 x 5",
       "2 x 2 x 2 x 5",
-      "2×2×2×5",
+      "2x2x2x5",
       "2*2*2*5",
       "2^3*5"
     ],
@@ -443,10 +443,10 @@ const QUESTIONS_ = [
     "help": "Preferred: 2 x 3^3",
     "answers": [
       "2 x 3^3",
-      "2 × 3^3",
+      "2 x 3^3",
       "2*3^3",
       "2 x 3 x 3 x 3",
-      "2×3×3×3"
+      "2x3x3x3"
     ],
     "points": 2
   },
