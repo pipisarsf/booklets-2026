@@ -6,10 +6,11 @@
 - All multiple choice
 
 ## TEST 2 — Prime / Factors / GCF / LCM
-- Script: `create_test2_quiz.gs`
-- Function to run: **`createTest2Quiz`**
-- **Mixed**: multiple choice + short answers (final result only)
-- Extra notes: `README_TEST2.md`
+- **Recommended:** `create_test2_quiz_mc.gs` → run **`createTest2QuizMC`**
+  - All multiple choice + Course dropdown (`1st A` / `1st B`)
+  - No Forms API needed
+- Older mixed version: `create_test2_quiz.gs` / `fix_test2_keys_only.gs` (needs Forms API)
+- Notes: `README_TEST2_MC.md`
 
 ## How to create any Form
 
