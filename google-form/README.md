@@ -18,3 +18,9 @@
 2. Paste the `.gs` file into `Code.gs`
 3. Save → select the function → **Run**
 4. Authorize → copy **EDIT** / **RESPOND** links from the Execution log
+
+## TEST 3 — Statistics
+- **Recommended:** `create_test3_quiz_mc.gs` → run **`createTest3QuizMC`**
+  - All multiple choice + Course dropdown (`1st A` / `1st B`)
+  - No Forms API needed
+- Notes: `README_TEST3_MC.md`
