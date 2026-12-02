@@ -1,26 +1,19 @@
-# Google Form Quiz — TEST 1 Diagnostic Unit
+# Google Form quizzes (1st year)
 
-Misma evaluación que el Kahoot (26 preguntas), pero en **Google Forms** (modo Quiz, con puntuación).
+## TEST 1 — Diagnostic Unit
+- Script: `create_diagnostic_quiz.gs`
+- Function to run: **`createDiagnosticQuiz`**
+- All multiple choice
 
-## Crear el Form en 1 minuto
+## TEST 2 — Prime / Factors / GCF / LCM
+- Script: `create_test2_quiz.gs`
+- Function to run: **`createTest2Quiz`**
+- **Mixed**: multiple choice + short answers (final result only)
+- Extra notes: `README_TEST2.md`
 
-1. Abrí [script.google.com](https://script.google.com) → **New project**
-2. Borrá el código por defecto y pegá todo el contenido de `create_diagnostic_quiz.gs`
-3. Guardá → seleccioná la función **`createDiagnosticQuiz`** → **Run**
-4. Autorizá tu cuenta de Google cuando lo pida
-5. En **Executions** / **View → Logs** vas a ver:
-   - link de **edición** del Form
-   - link para que los alumnos **respondan**
+## How to create any Form
 
-## Qué crea
-
-- Formulario en modo **Quiz** (1 punto por pregunta)
-- Campo de nombre (+ clase opcional)
-- 26 multiple choice con respuesta correcta marcada
-- Barra de progreso
-
-## Ajustes útiles después de crearlo
-
-En el Form → ⚙️ Settings → Quizzes:
-- Release marks: Immediately / Later
-- Respondent can see: Missed questions / Correct answers / Point values
+1. Open [script.google.com](https://script.google.com) → **New project**
+2. Paste the `.gs` file into `Code.gs`
+3. Save → select the function → **Run**
+4. Authorize → copy **EDIT** / **RESPOND** links from the Execution log
