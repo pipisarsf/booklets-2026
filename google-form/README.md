@@ -23,4 +23,5 @@
 - **Recommended:** `create_test3_quiz_mc.gs` → run **`createTest3QuizMC`**
   - All multiple choice + Course dropdown (`1st A` / `1st B`)
   - No Forms API needed
-- Notes: `README_TEST3_MC.md`
+- With charts to analyze + photo upload of a drawn bar graph: `create_test3_quiz_with_graphs.gs` → **`createTest3QuizWithGraphs`**
+- Notes: `README_TEST3_MC.md`, `README_TEST3_GRAPHS.md`
