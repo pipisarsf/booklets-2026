@@ -2,17 +2,31 @@
  * TEST 2 – Prime numbers / Factors / GCF / LCM (1st year)
  * Mixed quiz: multiple choice + short answers (final result).
  *
- * How to use (same as Test 1):
+ * === CREATE (new form) ===
  * 1. https://script.google.com → New project
- * 2. Paste this entire file into Code.gs
- * 3. Save → Run createTest2Quiz
- * 4. Authorize → check Execution log for EDIT / RESPOND links
+ * 2. Paste this file into Code.gs
+ * 3. Also set appsscript.json scopes (see FIX SCOPES below) BEFORE first Run
+ * 4. Run createTest2Quiz → copy EDIT / RESPOND from the log
  *
- * Short-answer auto-grade:
- * - Numeric answers (GCF/LCM/word problems) are set via Forms API when possible.
- * - Factor lists / factorizations may need a quick Answer key check in the Form UI
- *   (Google matches short answers exactly; several formats are registered).
+ * === FIX short-answer keys on an EXISTING form (your case) ===
+ * Your form already exists. Do this once:
+ * 1. In the Apps Script project: gear icon (Project settings)
+ *    → enable "Show appsscript.json manifest file in editor"
+ * 2. Open appsscript.json and replace it with the contents of
+ *    google-form/appsscript.json (or the JSON block at the bottom of README_TEST2.md)
+ * 3. Save. Put your form ID in EXISTING_FORM_ID_ below if needed
+ *    (default is already set to the form you created).
+ * 4. Select fixTest2ShortAnswerKeys → Run → Authorize again
+ *    (this time it must include Forms API / external request scopes)
+ * 5. Log should say: Short-answer keys applied.
+ *
+ * Form edit (yours):
+ * https://docs.google.com/forms/d/1Czo0bgiBAg1EUnLhyhUX354ADr3idecEmX0AQm2QfNQ/edit
  */
+
+/** Form you already created — used by fixTest2ShortAnswerKeys() */
+var EXISTING_FORM_ID_ = '1Czo0bgiBAg1EUnLhyhUX354ADr3idecEmX0AQm2QfNQ';
+
 function createTest2Quiz() {
   const title = 'TEST 2 – Prime Numbers, Factors, GCF & LCM (1st year)';
   const description =
@@ -32,10 +46,57 @@ function createTest2Quiz() {
   form.addTextItem().setTitle('Full name').setRequired(true);
   form.addTextItem().setTitle('Class (A / B / C accommodations)').setRequired(false);
 
-  const questions = QUESTIONS_;
-  const textGradingJobs = []; // { itemId, answers, points, title }
+  const textGradingJobs = buildFormQuestions_(form);
 
-  questions.forEach(function (q, index) {
+  try {
+    applyTextAnswerKeys_(form.getId(), textGradingJobs);
+    Logger.log('Short-answer keys applied via Forms API.');
+  } catch (err) {
+    Logger.log('Could not auto-set short-answer keys: ' + err);
+    Logger.log('Fix: set appsscript.json oauthScopes, then run fixTest2ShortAnswerKeys().');
+    Logger.log('Or set Answer key manually in the Form UI (see log key below).');
+  }
+
+  Logger.log('EDIT: ' + form.getEditUrl());
+  Logger.log('RESPOND: ' + form.getPublishedUrl());
+  Logger.log('FORM_ID: ' + form.getId());
+  logAnswerKey_(textGradingJobs);
+
+  return {
+    editUrl: form.getEditUrl(),
+    publishedUrl: form.getPublishedUrl(),
+    formId: form.getId()
+  };
+}
+
+/**
+ * Re-apply short-answer keys on the form you already created.
+ * Requires appsscript.json oauthScopes (forms.body + script.external_request).
+ */
+function fixTest2ShortAnswerKeys() {
+  const formId = EXISTING_FORM_ID_;
+  const form = FormApp.openById(formId);
+  const jobs = [];
+
+  QUESTIONS_.forEach(function (q) {
+    if (q.type !== 'text') return;
+    jobs.push({
+      itemId: null,
+      answers: q.answers,
+      points: q.points || 1,
+      title: q.title
+    });
+  });
+
+  applyTextAnswerKeys_(formId, jobs);
+  Logger.log('Short-answer keys applied on form: ' + formId);
+  Logger.log('EDIT: ' + form.getEditUrl());
+  logAnswerKey_(jobs);
+}
+
+function buildFormQuestions_(form) {
+  const textGradingJobs = [];
+  QUESTIONS_.forEach(function (q, index) {
     const n = index + 1;
     if (q.type === 'mc') {
       const item = form.addMultipleChoiceItem();
@@ -60,31 +121,17 @@ function createTest2Quiz() {
       });
     }
   });
-
-  // Try to attach short-answer keys via Forms API (best-effort).
-  try {
-    applyTextAnswerKeys_(form.getId(), textGradingJobs);
-    Logger.log('Short-answer keys applied via Forms API.');
-  } catch (err) {
-    Logger.log('Could not auto-set short-answer keys: ' + err);
-    Logger.log('Open the Form → each short question → Answer key, and paste from ANSWER KEY below.');
-  }
-
-  Logger.log('EDIT: ' + form.getEditUrl());
-  Logger.log('RESPOND: ' + form.getPublishedUrl());
-  Logger.log('----- ANSWER KEY (short answers) -----');
-  textGradingJobs.forEach(function (job, i) {
-    Logger.log((i + 1) + ') ' + job.title + ' → ' + job.answers.join(' | '));
-  });
-
-  return {
-    editUrl: form.getEditUrl(),
-    publishedUrl: form.getPublishedUrl(),
-    formId: form.getId()
-  };
+  return textGradingJobs;
 }
 
-/** Best-effort: set grading.correctAnswers on text questions. */
+function logAnswerKey_(jobs) {
+  Logger.log('----- ANSWER KEY (short answers) -----');
+  jobs.forEach(function (job, i) {
+    Logger.log((i + 1) + ') ' + job.title + ' → ' + job.answers.join(' | '));
+  });
+}
+
+/** Set grading.correctAnswers on text questions via Forms API. */
 function applyTextAnswerKeys_(formId, jobs) {
   if (!jobs.length) return;
 
@@ -100,22 +147,24 @@ function applyTextAnswerKeys_(formId, jobs) {
   const formJson = JSON.parse(getRes.getContentText());
   const items = formJson.items || [];
 
-  // Index by API itemId and by title (FormApp IDs sometimes differ).
   const byId = {};
-  const byTitle = {};
   items.forEach(function (it, idx) {
     byId[it.itemId] = { item: it, index: idx };
-    if (it.title) byTitle[it.title] = { item: it, index: idx };
   });
 
   const requests = [];
-  jobs.forEach(function (job, jobIndex) {
-    var found = byId[job.itemId];
+  jobs.forEach(function (job) {
+    var found = job.itemId ? byId[job.itemId] : null;
     if (!found) {
-      // jobIndex is among text jobs only — match by title text.
       found = null;
       items.forEach(function (it, idx) {
-        if (it.title && it.title.indexOf(job.title) !== -1 && it.questionItem && it.questionItem.question && it.questionItem.question.textQuestion) {
+        if (
+          it.title &&
+          it.title.indexOf(job.title) !== -1 &&
+          it.questionItem &&
+          it.questionItem.question &&
+          it.questionItem.question.textQuestion
+        ) {
           found = { item: it, index: idx };
         }
       });
@@ -125,8 +174,6 @@ function applyTextAnswerKeys_(formId, jobs) {
       return;
     }
     const item = found.item;
-    if (!item.questionItem || !item.questionItem.question) return;
-
     item.questionItem.question.required = true;
     item.questionItem.question.grading = {
       pointValue: job.points,
@@ -134,7 +181,6 @@ function applyTextAnswerKeys_(formId, jobs) {
         answers: job.answers.map(function (v) { return { value: String(v) }; })
       }
     };
-
     requests.push({
       updateItem: {
         item: item,
@@ -144,7 +190,9 @@ function applyTextAnswerKeys_(formId, jobs) {
     });
   });
 
-  if (!requests.length) return;
+  if (!requests.length) {
+    throw new Error('No text questions matched for answer keys.');
+  }
 
   const batchUrl = 'https://forms.googleapis.com/v1/forms/' + formId + ':batchUpdate';
   const batchRes = UrlFetchApp.fetch(batchUrl, {
@@ -157,6 +205,7 @@ function applyTextAnswerKeys_(formId, jobs) {
   if (batchRes.getResponseCode() >= 300) {
     throw new Error('batchUpdate failed: ' + batchRes.getResponseCode() + ' ' + batchRes.getContentText());
   }
+  Logger.log('Updated ' + requests.length + ' short-answer keys.');
 }
 
 const QUESTIONS_ = [
