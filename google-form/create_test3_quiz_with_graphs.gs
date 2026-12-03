@@ -95,7 +95,15 @@ function addMc_(form, title, options, correct, points) {
   item.setTitle(title);
   item.setRequired(true);
   item.setPoints(points || 1);
-  item.setChoices(options.map(function (opt) {
+  // Shuffle options so the correct answer is not always first.
+  var shuffled = options.slice();
+  for (var i = shuffled.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = shuffled[i];
+    shuffled[i] = shuffled[j];
+    shuffled[j] = tmp;
+  }
+  item.setChoices(shuffled.map(function (opt) {
     return item.createChoice(opt, opt === correct);
   }));
 }

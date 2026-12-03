@@ -1,19 +1,11 @@
-// TEST 3 - Statistics - all multiple choice Google Form Quiz
-// 1. script.google.com -> New project
-// 2. Delete everything in Codigo.gs and paste THIS whole file
-// 3. Save -> Run createTest3QuizMC -> Authorize
-// 4. Copy EDIT / RESPOND links from the Execution log
-// Tip: copy from the .gs file or GitHub raw, NOT from a Google Doc
+// create_test3_quiz_mc.gs
+// Correct answers are shuffled across A/B/C/D (not always option A).
+// Question titles are NOT numbered (reorder freely in Forms).\n// Paste into Codigo.gs -> Run createTest3QuizMC
+// Tip: paste from .gs / GitHub raw (UTF-8), NOT from a Google Doc
 
 function createTest3QuizMC() {
-  var title = 'TEST 3 - Statistics (1st year)';
-  var description =
-    'Review quiz based on Test 3 Statistics (First A / First B / accommodations).\n' +
-    'Topics: qualitative vs quantitative, discrete vs continuous, tables, graphs.\n' +
-    'All questions are multiple choice. Graph/table data is written in each question.';
-
-  var form = FormApp.create(title);
-  form.setDescription(description);
+  var form = FormApp.create("TEST 3 - Statistics (1st year)");
+  form.setDescription("Review quiz based on Test 3 Statistics.\\nTopics: qualitative vs quantitative, discrete vs continuous, tables, graphs.\\nAll questions are multiple choice. Graph/table data is written in each question.");
   form.setIsQuiz(true);
   form.setShuffleQuestions(false);
   form.setProgressBar(true);
@@ -22,35 +14,33 @@ function createTest3QuizMC() {
   form.setConfirmationMessage('Thanks! Check your score if the teacher enabled it.');
 
   form.addTextItem().setTitle('Full name').setRequired(true);
-
   var course = form.addListItem();
   course.setTitle('Course');
   course.setChoiceValues(['1st A', '1st B']);
   course.setRequired(true);
 
-  QUESTIONS_.forEach(function (q, index) {
+  QUESTIONS_.forEach(function (q) {
     var item = form.addMultipleChoiceItem();
-    item.setTitle((index + 1) + '. ' + q.title);
+    item.setTitle(q.title);
     item.setRequired(true);
     item.setPoints(q.points || 1);
-    var choices = q.options.map(function (opt) {
+    item.setChoices(q.options.map(function (opt) {
       return item.createChoice(opt, opt === q.correct);
-    });
-    item.setChoices(choices);
+    }));
   });
 
   Logger.log('EDIT: ' + form.getEditUrl());
   Logger.log('RESPOND: ' + form.getPublishedUrl());
   Logger.log('FORM_ID: ' + form.getId());
-  Logger.log('Questions: ' + QUESTIONS_.length + ' multiple choice + Course dropdown');
+  Logger.log('Questions: ' + QUESTIONS_.length);
 }
 
 var QUESTIONS_ = [
   {
     "title": "Game title played (e.g., Minecraft, Valorant) is...",
     "options": [
-      "QUALITATIVE",
-      "QUANTITATIVE"
+      "QUANTITATIVE",
+      "QUALITATIVE"
     ],
     "correct": "QUALITATIVE",
     "points": 1
@@ -67,8 +57,8 @@ var QUESTIONS_ = [
   {
     "title": "Primary gaming platform (Console, PC, Mobile) is...",
     "options": [
-      "QUALITATIVE",
-      "QUANTITATIVE"
+      "QUANTITATIVE",
+      "QUALITATIVE"
     ],
     "correct": "QUALITATIVE",
     "points": 1
@@ -76,8 +66,8 @@ var QUESTIONS_ = [
   {
     "title": "Internet connection speed in Mbps is...",
     "options": [
-      "QUALITATIVE",
-      "QUANTITATIVE"
+      "QUANTITATIVE",
+      "QUALITATIVE"
     ],
     "correct": "QUANTITATIVE",
     "points": 1
@@ -157,10 +147,10 @@ var QUESTIONS_ = [
   {
     "title": "Alex scores: Fortnite 250, Minecraft 120, Fall Guys 380, Roblox 250, Rocket League 450. Total points?",
     "options": [
-      "1450",
       "1350",
-      "1550",
-      "1200"
+      "1450",
+      "1200",
+      "1550"
     ],
     "correct": "1450",
     "points": 2
@@ -168,10 +158,10 @@ var QUESTIONS_ = [
   {
     "title": "Alex scores: 250, 120, 380, 250, 450. Highest scoring session?",
     "options": [
-      "Rocket League (450)",
-      "Fall Guys (380)",
       "Fortnite (250)",
-      "Minecraft (120)"
+      "Minecraft (120)",
+      "Rocket League (450)",
+      "Fall Guys (380)"
     ],
     "correct": "Rocket League (450)",
     "points": 1
@@ -190,10 +180,10 @@ var QUESTIONS_ = [
   {
     "title": "Alex scores: Session 5 = 450, Session 2 = 120. How many more points in Session 5 than Session 2?",
     "options": [
+      "120",
       "330",
       "230",
-      "450",
-      "120"
+      "450"
     ],
     "correct": "330",
     "points": 2
@@ -201,8 +191,8 @@ var QUESTIONS_ = [
   {
     "title": "What type of data is 'Points Scored by Alex'?",
     "options": [
-      "Quantitative",
-      "Qualitative"
+      "Qualitative",
+      "Quantitative"
     ],
     "correct": "Quantitative",
     "points": 1
@@ -219,10 +209,10 @@ var QUESTIONS_ = [
   {
     "title": "Weekend hours: Ben 8, Clara 6, Daniel 7, Emma 4. Who played the MOST hours?",
     "options": [
-      "Ben",
+      "Emma",
       "Clara",
-      "Daniel",
-      "Emma"
+      "Ben",
+      "Daniel"
     ],
     "correct": "Ben",
     "points": 1
@@ -230,10 +220,10 @@ var QUESTIONS_ = [
   {
     "title": "Weekend hours: Ben 8, Clara 6, Daniel 7, Emma 4. Who played the LEAST hours?",
     "options": [
-      "Emma",
+      "Ben",
       "Clara",
-      "Daniel",
-      "Ben"
+      "Emma",
+      "Daniel"
     ],
     "correct": "Emma",
     "points": 1
@@ -242,9 +232,9 @@ var QUESTIONS_ = [
     "title": "Weekend hours: Ben 8, Clara 6, Daniel 7, Emma 4. Total hours for all four friends?",
     "options": [
       "25",
-      "24",
+      "20",
       "26",
-      "20"
+      "24"
     ],
     "correct": "25",
     "points": 1
@@ -252,9 +242,9 @@ var QUESTIONS_ = [
   {
     "title": "Survey results: Sandbox 18, Action 12, RPG 8, Battle Royale 7, Sports 5. How many students in total?",
     "options": [
+      "40",
       "50",
       "45",
-      "40",
       "55"
     ],
     "correct": "50",
@@ -264,9 +254,9 @@ var QUESTIONS_ = [
     "title": "Survey: Sandbox 18, Action 12, RPG 8, Battle Royale 7, Sports 5. Most popular genre?",
     "options": [
       "Sandbox",
+      "Sports",
       "Action",
-      "RPG",
-      "Sports"
+      "RPG"
     ],
     "correct": "Sandbox",
     "points": 1
@@ -274,8 +264,8 @@ var QUESTIONS_ = [
   {
     "title": "Survey: Sandbox 18, Action 12, RPG 8, Battle Royale 7, Sports 5. Least popular genre?",
     "options": [
-      "Sports",
       "RPG",
+      "Sports",
       "Battle Royale",
       "Action"
     ],
@@ -285,10 +275,10 @@ var QUESTIONS_ = [
   {
     "title": "Survey: Sandbox 18, RPG 8. How many more students preferred Sandbox over RPG?",
     "options": [
-      "10",
       "8",
       "18",
-      "26"
+      "26",
+      "10"
     ],
     "correct": "10",
     "points": 2
@@ -296,10 +286,10 @@ var QUESTIONS_ = [
   {
     "title": "Survey: Battle Royale 7, Sports 5. Students who voted Battle Royale OR Sports?",
     "options": [
-      "12",
+      "2",
       "7",
       "5",
-      "2"
+      "12"
     ],
     "correct": "12",
     "points": 2
@@ -307,8 +297,8 @@ var QUESTIONS_ = [
   {
     "title": "Best graph to compare registered players across 5 different games?",
     "options": [
-      "BAR GRAPH",
       "LINE GRAPH",
+      "BAR GRAPH",
       "PIE CHART"
     ],
     "correct": "BAR GRAPH",
@@ -317,8 +307,8 @@ var QUESTIONS_ = [
   {
     "title": "Best graph to track a streamer's subscribers over six months?",
     "options": [
-      "LINE GRAPH",
       "BAR GRAPH",
+      "LINE GRAPH",
       "PIE CHART"
     ],
     "correct": "LINE GRAPH",
@@ -327,9 +317,9 @@ var QUESTIONS_ = [
   {
     "title": "Best graph to show how a gaming budget is divided among games, snacks, and accessories?",
     "options": [
-      "PIE CHART",
       "BAR GRAPH",
-      "LINE GRAPH"
+      "LINE GRAPH",
+      "PIE CHART"
     ],
     "correct": "PIE CHART",
     "points": 1
