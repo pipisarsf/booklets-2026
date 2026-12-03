@@ -1,15 +1,18 @@
 // TEST 2 - all multiple choice Google Form Quiz
+// Uses math symbols for powers: ² ³ ×
+// Question titles are NOT numbered (so you can reorder in Forms later).
 // 1. script.google.com -> New project
 // 2. Delete everything in Codigo.gs and paste THIS whole file
 // 3. Save -> Run createTest2QuizMC -> Authorize
 // 4. Copy EDIT / RESPOND links from the Execution log
+// Tip: paste from .gs / GitHub raw (UTF-8), NOT from a Google Doc
 
 function createTest2QuizMC() {
   var title = 'TEST 2 - Prime Numbers, Factors, GCF and LCM';
   var description =
     'Review quiz based on Test 2.\n' +
     'Topics: prime and composite, multiples and factors, divisibility, prime factorization, GCF, LCM.\n' +
-    'All questions are multiple choice.';
+    'All questions are multiple choice. Powers use symbols (e.g. 2³ × 5).';
 
   var form = FormApp.create(title);
   form.setDescription(description);
@@ -27,9 +30,9 @@ function createTest2QuizMC() {
   course.setChoiceValues(['1st A', '1st B']);
   course.setRequired(true);
 
-  QUESTIONS_.forEach(function (q, index) {
+  QUESTIONS_.forEach(function (q) {
     var item = form.addMultipleChoiceItem();
-    item.setTitle((index + 1) + '. ' + q.title);
+    item.setTitle(q.title);
     item.setRequired(true);
     item.setPoints(q.points || 1);
     var choices = q.options.map(function (opt) {
@@ -223,23 +226,23 @@ var QUESTIONS_ = [
   {
     "title": "Prime factorization of 40. Choose the correct final result.",
     "options": [
-      "2^3 x 5",
-      "2^2 x 10",
-      "2 x 20",
-      "4 x 2 x 5"
+      "2³ × 5",
+      "2² × 10",
+      "2 × 20",
+      "4 × 2 × 5"
     ],
-    "correct": "2^3 x 5",
+    "correct": "2³ × 5",
     "points": 2
   },
   {
     "title": "Prime factorization of 54. Choose the correct final result.",
     "options": [
-      "2 x 3^3",
-      "2^2 x 3^2",
-      "3^2 x 6",
-      "2 x 27"
+      "2 × 3³",
+      "2² × 3²",
+      "3² × 6",
+      "2 × 27"
     ],
-    "correct": "2 x 3^3",
+    "correct": "2 × 3³",
     "points": 2
   },
   {
