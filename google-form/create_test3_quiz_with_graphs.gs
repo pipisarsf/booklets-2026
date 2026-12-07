@@ -37,16 +37,15 @@ function createTest3QuizWithGraphs() {
   addMc_(form, 'Exact time to run 100 meters in seconds is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
   addMc_(form, 'Number of goals scored in a school match is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
 
-  form.addSectionHeaderItem().setTitle('C) Science Fair points - read the TABLE and the GRAPH');
+  form.addSectionHeaderItem().setTitle('C) Science Fair points - read the TABLE');
   form.addSectionHeaderItem().setTitle(
-    'Luna recorded her Science Fair points in a table. Look at the table and the vertical bar graph below. Then answer.'
+    'Luna recorded her Science Fair points in a table. Look at the table below. Then answer.'
   );
   addImageBlob_(form, buildScienceFairTableBlob_(), 'TABLE: Luna Science Fair points');
-  addImageBlob_(form, buildScienceFairColumnChartBlob_(), 'GRAPH of the same table (vertical bars)');
-  addMc_(form, 'Looking at the table/graph: total points in all five projects?', ['1250', '1200', '1300', '1150'], '1250', 2);
-  addMc_(form, 'Looking at the table/graph: highest scoring project?', ['Robots (320)', 'Recycling (290)', 'Weather (250)', 'Plants (180)'], 'Robots (320)', 1);
-  addMc_(form, 'Looking at the table/graph: lowest scoring project?', ['Plants (180)', 'Space (210)', 'Weather (250)', 'Recycling (290)'], 'Plants (180)', 1);
-  addMc_(form, 'Looking at the table/graph: how many more points in Robots than Plants?', ['140', '120', '160', '100'], '140', 2);
+  addMc_(form, 'Looking at the table: total points in all five projects?', ['1250', '1200', '1300', '1150'], '1250', 2);
+  addMc_(form, 'Looking at the table: highest scoring project?', ['Robots (320)', 'Recycling (290)', 'Weather (250)', 'Plants (180)'], 'Robots (320)', 1);
+  addMc_(form, 'Looking at the table: lowest scoring project?', ['Plants (180)', 'Space (210)', 'Weather (250)', 'Recycling (290)'], 'Plants (180)', 1);
+  addMc_(form, 'Looking at the table: how many more points in Robots than Plants?', ['140', '120', '160', '100'], '140', 2);
   addMc_(form, 'Science Fair points are...', ['Quantitative and discrete', 'Qualitative', 'Quantitative and continuous', 'Neither'], 'Quantitative and discrete', 1);
 
   form.addSectionHeaderItem().setTitle('D) Analyze the VERTICAL bar graph - cafeteria survey');
@@ -136,18 +135,6 @@ function buildScienceFairTableBlob_() {
     .setDimensions(520, 220)
     .build();
   return chart.getAs('image/png').setName('science_fair_table.png');
-}
-
-function buildScienceFairColumnChartBlob_() {
-  var chart = Charts.newColumnChart()
-    .setDataTable(scienceFairDataTable_())
-    .setTitle("Luna's Science Fair points")
-    .setXAxisTitle('Project')
-    .setYAxisTitle('Points')
-    .setLegendPosition(Charts.Position.NONE)
-    .setDimensions(700, 420)
-    .build();
-  return chart.getAs('image/png').setName('science_fair_column_chart.png');
 }
 
 // Vertical bars = ColumnChart (BarChart in Apps Script is horizontal)
