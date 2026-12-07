@@ -10,8 +10,7 @@ function createTest3QuizWithGraphs() {
   var form = FormApp.create('TEST 3 - Statistics with graphs (1st year)');
   form.setDescription(
     'Statistics review with a SCHOOL theme (not the same as the paper gaming examples).\n' +
-    'Classify data, read tables and VERTICAL bar/column charts and line graphs.\n' +
-    'One task asks you to upload a photo of a bar graph you drew.'
+    'Classify data, read a table, a vertical bar graph, a line graph, and a pie chart.'
   );
   form.setIsQuiz(true);
   form.setShuffleQuestions(false);
@@ -54,7 +53,6 @@ function createTest3QuizWithGraphs() {
   addMc_(form, 'Looking at the bar graph: which lunch was MOST popular?', ['Pizza', 'Pasta', 'Salad', 'Soup'], 'Pizza', 1);
   addMc_(form, 'Looking at the bar graph: which lunch was LEAST popular?', ['Soup', 'Sandwich', 'Salad', 'Pasta'], 'Soup', 1);
   addMc_(form, 'Looking at the bar graph: how many more students preferred Pizza over Salad?', ['5', '3', '8', '14'], '5', 2);
-  addMc_(form, 'Looking at the bar graph: Pasta OR Sandwich - how many students?', ['19', '11', '8', '14'], '19', 2);
 
   form.addSectionHeaderItem().setTitle('E) Analyze the LINE GRAPH - library books borrowed');
   addImageBlob_(form, buildLibraryLineChartBlob_(), 'Line graph: books borrowed from the school library');
@@ -63,30 +61,16 @@ function createTest3QuizWithGraphs() {
   addMc_(form, 'Looking at the line graph: the overall trend from Apr to Sep is...', ['Increasing', 'Decreasing', 'Constant', 'Impossible to tell'], 'Increasing', 1);
   addMc_(form, 'Looking at the line graph: books borrowed in April were about...', ['40', '55', '70', '95'], '40', 1);
 
-  form.addSectionHeaderItem().setTitle('F) Choose the best graph type');
+  form.addSectionHeaderItem().setTitle('F) Analyze the PIE CHART - class trip votes');
+  addImageBlob_(form, buildClassTripPieChartBlob_(), 'Pie chart: votes for the class trip');
+  addMc_(form, 'Looking at the pie chart: which destination got the MOST votes?', ['Museum', 'Zoo', 'Park', 'Beach'], 'Museum', 1);
+  addMc_(form, 'Looking at the pie chart: which destination got the FEWEST votes?', ['Beach', 'Park', 'Zoo', 'Museum'], 'Beach', 1);
+  addMc_(form, 'Looking at the pie chart: Museum and Zoo together are about what share?', ['More than half', 'Less than half', 'Exactly one quarter', 'Almost none'], 'More than half', 2);
+
+  form.addSectionHeaderItem().setTitle('G) Choose the best graph type');
   addMc_(form, 'Best graph to compare votes for 5 cafeteria meals?', ['BAR GRAPH', 'LINE GRAPH', 'PIE CHART'], 'BAR GRAPH', 1);
   addMc_(form, 'Best graph to track library books borrowed over months?', ['LINE GRAPH', 'BAR GRAPH', 'PIE CHART'], 'LINE GRAPH', 1);
-  addMc_(form, 'Best graph to show how a class budget is split among books, sports, and art?', ['PIE CHART', 'BAR GRAPH', 'LINE GRAPH'], 'PIE CHART', 1);
-
-  form.addSectionHeaderItem().setTitle('G) Draw a vertical bar graph and upload a photo');
-  form.addSectionHeaderItem().setTitle(
-    'Data to graph: minutes of reading last week - Sofia 12, Mateo 7, Lara 10, Nico 5. Draw a VERTICAL BAR GRAPH on paper (use a ruler), take a clear photo, and upload it.'
-  );
-  addImageBlob_(
-    form,
-    buildExampleColumnChartBlob_(),
-    'EXAMPLE only of vertical bar style (different data: club members). Draw YOUR graph for Sofia/Mateo/Lara/Nico.'
-  );
-
-  try {
-    var upload = form.addFileUploadItem();
-    upload.setTitle('Upload your vertical bar graph photo (Sofia, Mateo, Lara, Nico)');
-    upload.setRequired(true);
-    Logger.log('File upload question added (manual grading).');
-  } catch (err) {
-    Logger.log('File upload not available on this account: ' + err);
-    addMc_(form, 'After drawing the Sofia/Mateo/Lara/Nico bar graph on paper, who should have the tallest bar?', ['Sofia', 'Mateo', 'Lara', 'Nico'], 'Sofia', 1);
-  }
+  addMc_(form, 'Best graph to show how class trip votes are shared among destinations?', ['PIE CHART', 'BAR GRAPH', 'LINE GRAPH'], 'PIE CHART', 1);
 
   Logger.log('EDIT: ' + form.getEditUrl());
   Logger.log('RESPOND: ' + form.getPublishedUrl());
@@ -187,22 +171,21 @@ function buildLibraryLineChartBlob_() {
   return chart.getAs('image/png').setName('library_line_chart.png');
 }
 
-function buildExampleColumnChartBlob_() {
+function buildClassTripPieChartBlob_() {
+  // Mixed order / values: Museum 18, Zoo 12, Park 8, Beach 6 (total 44)
   var data = Charts.newDataTable()
-    .addColumn(Charts.ColumnType.STRING, 'Club')
-    .addColumn(Charts.ColumnType.NUMBER, 'Members')
-    .addRow(['Art', 9])
-    .addRow(['Chess', 6])
-    .addRow(['Music', 11])
-    .addRow(['Drama', 7])
+    .addColumn(Charts.ColumnType.STRING, 'Destination')
+    .addColumn(Charts.ColumnType.NUMBER, 'Votes')
+    .addRow(['Park', 8])
+    .addRow(['Museum', 18])
+    .addRow(['Beach', 6])
+    .addRow(['Zoo', 12])
     .build();
-  var chart = Charts.newColumnChart()
+  var chart = Charts.newPieChart()
     .setDataTable(data)
-    .setTitle('EXAMPLE only: school club members (different data)')
-    .setXAxisTitle('Club')
-    .setYAxisTitle('Members')
-    .setLegendPosition(Charts.Position.NONE)
-    .setDimensions(700, 400)
+    .setTitle('Votes for the class trip')
+    .setLegendPosition(Charts.Position.RIGHT)
+    .setDimensions(700, 420)
     .build();
-  return chart.getAs('image/png').setName('example_column_chart.png');
+  return chart.getAs('image/png').setName('class_trip_pie_chart.png');
 }
