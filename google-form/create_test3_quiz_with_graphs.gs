@@ -1,15 +1,17 @@
-// TEST 3 - Statistics with graphs (charts generated inside Apps Script)
-// No Drive file IDs needed.
+// TEST 3 - Statistics with graphs (vertical column charts + new school theme)
+// Charts are generated inside Apps Script (no Drive image IDs).
 // 1. script.google.com -> New project
 // 2. Delete ALL of Codigo.gs and paste THIS whole file
 // 3. Run createTest3QuizWithGraphs -> Authorize
 // 4. Copy EDIT / RESPOND from the log
+// Tip: paste from .gs / GitHub raw, NOT from a Google Doc
 
 function createTest3QuizWithGraphs() {
   var form = FormApp.create('TEST 3 - Statistics with graphs (1st year)');
   form.setDescription(
-    'Statistics review: classify data, read tables and graphs, choose graph types.\n' +
-    'Some questions show a chart image. One task asks you to upload a photo of a bar graph you drew.'
+    'Statistics review with a SCHOOL theme (not the same as the paper gaming examples).\n' +
+    'Classify data, read tables and VERTICAL bar/column charts and line graphs.\n' +
+    'One task asks you to upload a photo of a bar graph you drew.'
   );
   form.setIsQuiz(true);
   form.setShuffleQuestions(false);
@@ -24,65 +26,65 @@ function createTest3QuizWithGraphs() {
   course.setRequired(true);
 
   form.addSectionHeaderItem().setTitle('A) Qualitative or Quantitative');
-  addMc_(form, 'Game title played (e.g., Minecraft) is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUALITATIVE', 1);
-  addMc_(form, 'Number of active players on a stream is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUANTITATIVE', 1);
-  addMc_(form, 'Primary gaming platform (Console, PC, Mobile) is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUALITATIVE', 1);
-  addMc_(form, 'Internet speed in Mbps is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUANTITATIVE', 1);
+  addMc_(form, 'Favorite school subject (Math, Science, Art) is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUALITATIVE', 1);
+  addMc_(form, 'Number of books borrowed from the library is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUANTITATIVE', 1);
+  addMc_(form, 'Type of lunch chosen in the cafeteria is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUALITATIVE', 1);
+  addMc_(form, 'Time spent on homework in minutes is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUANTITATIVE', 1);
 
   form.addSectionHeaderItem().setTitle('B) Discrete or Continuous');
-  addMc_(form, 'Number of gold coins collected is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
-  addMc_(form, 'GPU temperature in degrees C is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
-  addMc_(form, 'Precise time to finish a level (seconds) is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
-  addMc_(form, 'Number of yellow warning strikes is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
+  addMc_(form, 'Number of students in a classroom is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
+  addMc_(form, 'Temperature in the science lab in degrees C is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
+  addMc_(form, 'Exact time to run 100 meters in seconds is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
+  addMc_(form, 'Number of goals scored in a school match is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
 
-  form.addSectionHeaderItem().setTitle('C) Table - Alex points');
+  form.addSectionHeaderItem().setTitle('C) Table - Science Fair points');
   form.addSectionHeaderItem().setTitle(
-    'Alex scores: Fortnite 250, Minecraft 120, Fall Guys 380, Roblox 250, Rocket League 450'
+    'Luna scored these Science Fair points: Plants 180, Robots 320, Weather 250, Space 210, Recycling 290'
   );
-  addMc_(form, 'Total points in all five sessions?', ['1450', '1350', '1550', '1200'], '1450', 2);
-  addMc_(form, 'Highest scoring session?', ['Rocket League (450)', 'Fall Guys (380)', 'Fortnite (250)', 'Minecraft (120)'], 'Rocket League (450)', 1);
-  addMc_(form, 'Lowest scoring session?', ['Minecraft (120)', 'Roblox (250)', 'Fortnite (250)', 'Fall Guys (380)'], 'Minecraft (120)', 1);
-  addMc_(form, 'How many more points in Rocket League (450) than Minecraft (120)?', ['330', '230', '450', '120'], '330', 2);
-  addMc_(form, 'Points scored by Alex are...', ['Quantitative and discrete', 'Qualitative', 'Quantitative and continuous', 'Neither'], 'Quantitative and discrete', 1);
+  addMc_(form, 'Total points in all five projects?', ['1250', '1200', '1300', '1150'], '1250', 2);
+  addMc_(form, 'Highest scoring project?', ['Robots (320)', 'Recycling (290)', 'Weather (250)', 'Plants (180)'], 'Robots (320)', 1);
+  addMc_(form, 'Lowest scoring project?', ['Plants (180)', 'Space (210)', 'Weather (250)', 'Recycling (290)'], 'Plants (180)', 1);
+  addMc_(form, 'How many more points in Robots (320) than Plants (180)?', ['140', '120', '160', '100'], '140', 2);
+  addMc_(form, 'Science Fair points are...', ['Quantitative and discrete', 'Qualitative', 'Quantitative and continuous', 'Neither'], 'Quantitative and discrete', 1);
 
-  form.addSectionHeaderItem().setTitle('D) Analyze the BAR GRAPH - favorite game genres');
-  addImageBlob_(form, buildSurveyBarChartBlob_(), 'Bar graph: favorite game genre survey');
-  addMc_(form, 'Looking at the bar graph: how many students participated in total?', ['50', '45', '40', '55'], '50', 1);
-  addMc_(form, 'Looking at the bar graph: which genre was MOST popular?', ['Sandbox', 'Action', 'RPG', 'Sports'], 'Sandbox', 1);
-  addMc_(form, 'Looking at the bar graph: which genre was LEAST popular?', ['Sports', 'RPG', 'Battle Royale', 'Action'], 'Sports', 1);
-  addMc_(form, 'Looking at the bar graph: how many more students preferred Sandbox over RPG?', ['10', '8', '18', '26'], '10', 2);
-  addMc_(form, 'Looking at the bar graph: Battle Royale OR Sports - how many students?', ['12', '7', '5', '2'], '12', 2);
+  form.addSectionHeaderItem().setTitle('D) Analyze the VERTICAL bar graph - cafeteria survey');
+  addImageBlob_(form, buildCafeteriaColumnChartBlob_(), 'Vertical bar graph: favorite cafeteria lunch');
+  addMc_(form, 'Looking at the bar graph: how many students participated in total?', ['48', '50', '45', '40'], '48', 1);
+  addMc_(form, 'Looking at the bar graph: which lunch was MOST popular?', ['Pizza', 'Pasta', 'Salad', 'Soup'], 'Pizza', 1);
+  addMc_(form, 'Looking at the bar graph: which lunch was LEAST popular?', ['Soup', 'Sandwich', 'Salad', 'Pasta'], 'Soup', 1);
+  addMc_(form, 'Looking at the bar graph: how many more students preferred Pizza over Salad?', ['5', '3', '8', '14'], '5', 2);
+  addMc_(form, 'Looking at the bar graph: Pasta OR Sandwich - how many students?', ['19', '11', '8', '14'], '19', 2);
 
-  form.addSectionHeaderItem().setTitle('E) Analyze the LINE GRAPH - subscribers');
-  addImageBlob_(form, buildSubscribersLineChartBlob_(), 'Line graph: subscriber count over 6 months');
-  addMc_(form, 'Looking at the line graph: in which month were subscribers highest?', ['Jun', 'May', 'Jan', 'Mar'], 'Jun', 1);
-  addMc_(form, 'Looking at the line graph: about how many subscribers in June?', ['410', '340', '260', '120'], '410', 1);
-  addMc_(form, 'Looking at the line graph: the overall trend is...', ['Increasing', 'Decreasing', 'Constant', 'Impossible to tell'], 'Increasing', 1);
-  addMc_(form, 'Looking at the line graph: subscribers in January were about...', ['120', '180', '210', '410'], '120', 1);
+  form.addSectionHeaderItem().setTitle('E) Analyze the LINE GRAPH - library books borrowed');
+  addImageBlob_(form, buildLibraryLineChartBlob_(), 'Line graph: books borrowed from the school library');
+  addMc_(form, 'Looking at the line graph: in which month were the most books borrowed?', ['Sep', 'Aug', 'May', 'Jun'], 'Sep', 1);
+  addMc_(form, 'Looking at the line graph: about how many books in September?', ['95', '80', '70', '40'], '95', 1);
+  addMc_(form, 'Looking at the line graph: the overall trend from Apr to Sep is...', ['Increasing', 'Decreasing', 'Constant', 'Impossible to tell'], 'Increasing', 1);
+  addMc_(form, 'Looking at the line graph: books borrowed in April were about...', ['40', '55', '70', '95'], '40', 1);
 
   form.addSectionHeaderItem().setTitle('F) Choose the best graph type');
-  addMc_(form, 'Best graph to compare players across 5 games?', ['BAR GRAPH', 'LINE GRAPH', 'PIE CHART'], 'BAR GRAPH', 1);
-  addMc_(form, 'Best graph to track subscribers over months?', ['LINE GRAPH', 'BAR GRAPH', 'PIE CHART'], 'LINE GRAPH', 1);
-  addMc_(form, 'Best graph to show a budget split among categories?', ['PIE CHART', 'BAR GRAPH', 'LINE GRAPH'], 'PIE CHART', 1);
+  addMc_(form, 'Best graph to compare votes for 5 cafeteria meals?', ['BAR GRAPH', 'LINE GRAPH', 'PIE CHART'], 'BAR GRAPH', 1);
+  addMc_(form, 'Best graph to track library books borrowed over months?', ['LINE GRAPH', 'BAR GRAPH', 'PIE CHART'], 'LINE GRAPH', 1);
+  addMc_(form, 'Best graph to show how a class budget is split among books, sports, and art?', ['PIE CHART', 'BAR GRAPH', 'LINE GRAPH'], 'PIE CHART', 1);
 
-  form.addSectionHeaderItem().setTitle('G) Draw a bar graph and upload a photo');
+  form.addSectionHeaderItem().setTitle('G) Draw a vertical bar graph and upload a photo');
   form.addSectionHeaderItem().setTitle(
-    'Data to graph: Oliver 9h, Mia 5h, Lucas 8h, Zoe 6h. Draw a BAR GRAPH on paper (use a ruler), take a clear photo, and upload it.'
+    'Data to graph: minutes of reading last week - Sofia 12, Mateo 7, Lara 10, Nico 5. Draw a VERTICAL BAR GRAPH on paper (use a ruler), take a clear photo, and upload it.'
   );
   addImageBlob_(
     form,
-    buildHoursBarChartBlob_(),
-    'EXAMPLE only of bar graph style (different data: Ben/Clara/Daniel/Emma). Draw YOUR graph for Oliver/Mia/Lucas/Zoe.'
+    buildExampleColumnChartBlob_(),
+    'EXAMPLE only of vertical bar style (different data: club members). Draw YOUR graph for Sofia/Mateo/Lara/Nico.'
   );
 
   try {
     var upload = form.addFileUploadItem();
-    upload.setTitle('Upload your bar graph photo (Oliver, Mia, Lucas, Zoe)');
+    upload.setTitle('Upload your vertical bar graph photo (Sofia, Mateo, Lara, Nico)');
     upload.setRequired(true);
     Logger.log('File upload question added (manual grading).');
   } catch (err) {
     Logger.log('File upload not available on this account: ' + err);
-    addMc_(form, 'After drawing the Oliver/Mia/Lucas/Zoe bar graph on paper, who should have the tallest bar?', ['Oliver', 'Mia', 'Lucas', 'Zoe'], 'Oliver', 1);
+    addMc_(form, 'After drawing the Sofia/Mateo/Lara/Nico bar graph on paper, who should have the tallest bar?', ['Sofia', 'Mateo', 'Lara', 'Nico'], 'Sofia', 1);
   }
 
   Logger.log('EDIT: ' + form.getEditUrl());
@@ -114,66 +116,67 @@ function addImageBlob_(form, blob, title) {
   imageItem.setImage(blob);
 }
 
-function buildSurveyBarChartBlob_() {
+// Vertical bars = ColumnChart (BarChart in Apps Script is horizontal)
+function buildCafeteriaColumnChartBlob_() {
   var data = Charts.newDataTable()
-    .addColumn(Charts.ColumnType.STRING, 'Genre')
+    .addColumn(Charts.ColumnType.STRING, 'Lunch')
     .addColumn(Charts.ColumnType.NUMBER, 'Students')
-    .addRow(['Sandbox', 18])
-    .addRow(['Action', 12])
-    .addRow(['RPG', 8])
-    .addRow(['Battle Royale', 7])
-    .addRow(['Sports', 5])
+    .addRow(['Pizza', 14])
+    .addRow(['Pasta', 11])
+    .addRow(['Salad', 9])
+    .addRow(['Sandwich', 8])
+    .addRow(['Soup', 6])
     .build();
-  var chart = Charts.newBarChart()
+  var chart = Charts.newColumnChart()
     .setDataTable(data)
-    .setTitle('Favorite game genre survey (50 students)')
-    .setXAxisTitle('Number of students')
-    .setYAxisTitle('Genre')
+    .setTitle('Favorite cafeteria lunch (48 students)')
+    .setXAxisTitle('Lunch choice')
+    .setYAxisTitle('Number of students')
     .setLegendPosition(Charts.Position.NONE)
     .setDimensions(700, 420)
     .build();
-  return chart.getAs('image/png').setName('survey_bar_chart.png');
+  return chart.getAs('image/png').setName('cafeteria_column_chart.png');
 }
 
-function buildSubscribersLineChartBlob_() {
+function buildLibraryLineChartBlob_() {
   var data = Charts.newDataTable()
     .addColumn(Charts.ColumnType.STRING, 'Month')
-    .addColumn(Charts.ColumnType.NUMBER, 'Subscribers')
-    .addRow(['Jan', 120])
-    .addRow(['Feb', 180])
-    .addRow(['Mar', 210])
-    .addRow(['Apr', 260])
-    .addRow(['May', 340])
-    .addRow(['Jun', 410])
+    .addColumn(Charts.ColumnType.NUMBER, 'Books')
+    .addRow(['Apr', 40])
+    .addRow(['May', 55])
+    .addRow(['Jun', 60])
+    .addRow(['Jul', 70])
+    .addRow(['Aug', 80])
+    .addRow(['Sep', 95])
     .build();
   var chart = Charts.newLineChart()
     .setDataTable(data)
-    .setTitle("Streamer subscriber count over 6 months")
+    .setTitle('Books borrowed from the school library')
     .setXAxisTitle('Month')
-    .setYAxisTitle('Subscribers')
+    .setYAxisTitle('Books borrowed')
     .setLegendPosition(Charts.Position.NONE)
     .setDimensions(700, 420)
     .setPointStyle(Charts.PointStyle.MEDIUM)
     .build();
-  return chart.getAs('image/png').setName('subscribers_line_chart.png');
+  return chart.getAs('image/png').setName('library_line_chart.png');
 }
 
-function buildHoursBarChartBlob_() {
+function buildExampleColumnChartBlob_() {
   var data = Charts.newDataTable()
-    .addColumn(Charts.ColumnType.STRING, 'Friend')
-    .addColumn(Charts.ColumnType.NUMBER, 'Hours')
-    .addRow(['Ben', 8])
-    .addRow(['Clara', 6])
-    .addRow(['Daniel', 7])
-    .addRow(['Emma', 4])
+    .addColumn(Charts.ColumnType.STRING, 'Club')
+    .addColumn(Charts.ColumnType.NUMBER, 'Members')
+    .addRow(['Art', 9])
+    .addRow(['Chess', 6])
+    .addRow(['Music', 11])
+    .addRow(['Drama', 7])
     .build();
   var chart = Charts.newColumnChart()
     .setDataTable(data)
-    .setTitle('EXAMPLE: weekend gaming hours (different data)')
-    .setXAxisTitle('Friend')
-    .setYAxisTitle('Hours')
+    .setTitle('EXAMPLE only: school club members (different data)')
+    .setXAxisTitle('Club')
+    .setYAxisTitle('Members')
     .setLegendPosition(Charts.Position.NONE)
     .setDimensions(700, 400)
     .build();
-  return chart.getAs('image/png').setName('hours_bar_chart.png');
+  return chart.getAs('image/png').setName('example_column_chart.png');
 }
