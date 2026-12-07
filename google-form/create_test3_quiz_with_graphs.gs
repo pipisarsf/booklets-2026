@@ -139,18 +139,23 @@ function buildScienceFairTableBlob_() {
 
 // Vertical bars = ColumnChart (BarChart in Apps Script is horizontal)
 function buildCafeteriaColumnChartBlob_() {
-  var data = Charts.newDataTable()
+  // Category order is mixed on purpose (NOT sorted high to low).
+  var rows = [
+    ['Salad', 9],
+    ['Pizza', 14],
+    ['Soup', 6],
+    ['Pasta', 11],
+    ['Sandwich', 8]
+  ];
+  var dataBuilder = Charts.newDataTable()
     .addColumn(Charts.ColumnType.STRING, 'Lunch')
-    .addColumn(Charts.ColumnType.NUMBER, 'Students')
-    .addRow(['Pizza', 14])
-    .addRow(['Pasta', 11])
-    .addRow(['Salad', 9])
-    .addRow(['Sandwich', 8])
-    .addRow(['Soup', 6])
-    .build();
+    .addColumn(Charts.ColumnType.NUMBER, 'Students');
+  rows.forEach(function (row) {
+    dataBuilder.addRow(row);
+  });
   var chart = Charts.newColumnChart()
-    .setDataTable(data)
-    .setTitle('Favorite cafeteria lunch (48 students)')
+    .setDataTable(dataBuilder.build())
+    .setTitle('Favorite cafeteria lunch')
     .setXAxisTitle('Lunch choice')
     .setYAxisTitle('Number of students')
     .setLegendPosition(Charts.Position.NONE)
