@@ -1,8 +1,11 @@
 # TEST 1 – Diagnostic Unit (2nd year) – Google Form Quiz
 
+## Length
+**15 points max** (15 multiple-choice items × 1 pt).
+
 ## Topics (same as the paper tests)
 - Natural numbers (**N**) and whole numbers (**W**)
-- Properties: closure, commutative, associative, distributive, identities
+- Properties: commutative, distributive, and related ideas
 - Friendly regrouping (sums / products)
 - Breaking numbers for multiplication
 - Pulling out a common factor
