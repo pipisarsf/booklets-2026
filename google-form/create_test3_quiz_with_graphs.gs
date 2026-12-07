@@ -172,20 +172,21 @@ function buildLibraryLineChartBlob_() {
 }
 
 function buildClassTripPieChartBlob_() {
-  // Mixed order / values: Museum 18, Zoo 12, Park 8, Beach 6 (total 44)
+  // Same layout/colors as before, but integer percentages that total exactly 100.
+  // Order matches Google Charts slices: Park (blue), Museum (red), Beach (orange), Zoo (green).
   var data = Charts.newDataTable()
     .addColumn(Charts.ColumnType.STRING, 'Destination')
-    .addColumn(Charts.ColumnType.NUMBER, 'Votes')
-    .addRow(['Park', 8])
-    .addRow(['Museum', 18])
-    .addRow(['Beach', 6])
-    .addRow(['Zoo', 12])
+    .addColumn(Charts.ColumnType.NUMBER, 'Percent')
+    .addRow(['Park', 18])
+    .addRow(['Museum', 41])
+    .addRow(['Beach', 14])
+    .addRow(['Zoo', 27])
     .build();
   var chart = Charts.newPieChart()
     .setDataTable(data)
     .setTitle('Votes for the class trip')
     .setLegendPosition(Charts.Position.RIGHT)
-    .setOption('pieSliceText', 'value')
+    .setOption('pieSliceText', 'percentage')
     .setDimensions(700, 420)
     .build();
   return chart.getAs('image/png').setName('class_trip_pie_chart.png');
