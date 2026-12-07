@@ -185,6 +185,7 @@ function buildClassTripPieChartBlob_() {
     .setDataTable(data)
     .setTitle('Votes for the class trip')
     .setLegendPosition(Charts.Position.RIGHT)
+    .setOption('pieSliceText', 'value')
     .setDimensions(700, 420)
     .build();
   return chart.getAs('image/png').setName('class_trip_pie_chart.png');
