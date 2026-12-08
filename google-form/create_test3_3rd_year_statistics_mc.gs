@@ -1,7 +1,7 @@
 // create_test3_3rd_year_statistics_mc.gs
 // TEST 3 - Statistics (3rd year) - Google Form Quiz (make-up)
-// Based on test_4_-_make_up.docx (English Statistics make-up).
-// Data in tables when possible. Options shuffled. Titles NOT numbered.
+// Same skills as the paper make-up; NEW school context (cafeteria / healthy snacks).
+// NOT the recycling/solar wording from the original. Data in tables.
 // Paste into Codigo.gs -> Run createTest3ThirdYearStatisticsMC
 // Tip: paste from .gs / GitHub raw (UTF-8), NOT from a Google Doc
 // Each run creates a NEW form.
@@ -9,11 +9,11 @@
 function createTest3ThirdYearStatisticsMC() {
   var form = FormApp.create('TEST 3 - Statistics (3rd year) Make-up');
   form.setDescription(
-    'Our school started a recycling project to use resources better. ' +
-    'Students record paper recycled each term, choose good graphs for school data, ' +
-    'and compare solar panels that make green electricity for the school. ' +
+    'Our school cafeteria started a healthy-snack project. ' +
+    'Students count fruit portions sold each term, choose good graphs for cafeteria data, ' +
+    'and compare two drink machines in the lunch hall. ' +
     'In this quiz you will read the tables, calculate mean, median, mode and range, ' +
-    'match graph types, and decide which panel is more efficient.\n\n' +
+    'match graph types, and decide which machine works better for the school.\n\n' +
     '15 multiple-choice questions. English level B.'
   );
   form.setIsQuiz(true);
@@ -29,52 +29,50 @@ function createTest3ThirdYearStatisticsMC() {
   course.setChoiceValues(['3rd A', '3rd B']);
   course.setRequired(true);
 
-  // A) Recycling dataset — 5
-  form.addSectionHeaderItem().setTitle('A) Paper recycling by term');
+  // A) Fruit portions by term — same skills, new numbers/context
+  form.addSectionHeaderItem().setTitle('A) Healthy snacks by term');
   form.addSectionHeaderItem().setTitle(
-    'The school environmental club monitored paper recycling (kg) over 5 terms ' +
-    'to measure the impact of an awareness campaign. Use the table.'
+    'The cafeteria club recorded fruit portions sold over 5 terms after a healthy-eating campaign. Use the table.'
   );
-  addImageBlob_(form, buildTermsRecyclingTableBlob_(), 'Table: paper collected by term (kg)');
-  addMc_(form, 'Mean collection amount (kg)?', ['20', '18', '15', '22'], '20', 1);
-  addMc_(form, 'Median of the dataset (kg)?', ['18', '15', '20', '22'], '18', 1);
-  addMc_(form, 'Mode of the dataset (kg)?', ['15', '18', '22', '30'], '15', 1);
-  addMc_(form, 'Range of paper recycling (kg)?', ['15', '10', '18', '30'], '15', 1);
-  addMc_(form, 'Which term collected the MOST paper?', ['Term 5', 'Term 2', 'Term 3', 'Term 1'], 'Term 5', 1);
+  addImageBlob_(form, buildFruitTermsTableBlob_(), 'Table: fruit portions sold by term');
+  addMc_(form, 'Mean number of fruit portions?', ['20', '19', '16', '23'], '20', 1);
+  addMc_(form, 'Median of the dataset?', ['19', '16', '20', '23'], '19', 1);
+  addMc_(form, 'Mode of the dataset?', ['16', '19', '23', '26'], '16', 1);
+  addMc_(form, 'Range of fruit portions sold?', ['10', '15', '16', '26'], '10', 1);
+  addMc_(form, 'Which term sold the MOST fruit portions?', ['Term 5', 'Term 2', 'Term 3', 'Term 1'], 'Term 5', 1);
 
-  // B) Graph matching — 3
+  // B) Graph matching — cafeteria scenarios
   form.addSectionHeaderItem().setTitle('B) Match the best chart type');
-  addImageBlob_(form, buildScenarioTableBlob_(), 'Table: analytical scenarios');
+  addImageBlob_(form, buildCafeteriaScenarioTableBlob_(), 'Table: cafeteria data scenarios');
   addMc_(form,
-    'Comparing total kg of plastic bottles vs aluminum cans recycled side-by-side across grades 1 to 5. Best chart?',
+    'Comparing juice cups vs water bottles sold side-by-side across grades 1 to 5. Best chart?',
     ['BAR GRAPH', 'LINE GRAPH', 'PIE CHART'], 'BAR GRAPH', 1);
   addMc_(form,
-    'Percentage breakdown of daily waste categories (organic, paper, plastic) making up 100% of school garbage. Best chart?',
+    'Percentage breakdown of lunch choices (pasta, salad, sandwich) making up 100% of orders. Best chart?',
     ['PIE CHART', 'BAR GRAPH', 'LINE GRAPH'], 'PIE CHART', 1);
   addMc_(form,
-    'Tracking weekly changes in electricity consumption (kWh) over three months to see trends. Best chart?',
+    'Tracking weekly changes in milk cartons sold over three months to see trends. Best chart?',
     ['LINE GRAPH', 'BAR GRAPH', 'PIE CHART'], 'LINE GRAPH', 1);
 
-  // C) Solar panels — 4
-  form.addSectionHeaderItem().setTitle('C) Solar panels — ratios and net efficiency');
+  // C) Two drink machines — same ratio skills, new context/numbers
+  form.addSectionHeaderItem().setTitle('C) Drink machines — ratios and net efficiency');
   form.addSectionHeaderItem().setTitle(
-    'Use the table. Generation ratio = electricity generated ÷ active hours. ' +
-    'Loss ratio = electricity lost ÷ active hours. ' +
-    'Net efficiency = generation ratio − loss ratio.'
+    'Use the table. Serving ratio = cups served ÷ active hours. ' +
+    'Waste ratio = cups wasted ÷ active hours. ' +
+    'Net efficiency = serving ratio − waste ratio.'
   );
-  addImageBlob_(form, buildSolarXYTableBlob_(), 'Table: solar panel audit (Model X and Model Y)');
-  addMc_(form, 'Generation ratio per hour for Model X?', ['0.8', '0.5', '0.1', '0.7'], '0.8', 1);
-  addMc_(form, 'Generation ratio per hour for Model Y?', ['0.5', '0.8', '0.083', '0.417'], '0.5', 1);
-  addMc_(form, 'Loss ratio per hour for Model X?', ['0.1', '0.8', '0.083', '1'], '0.1', 1);
-  addMc_(form, 'Net efficiency: which model is the better school investment?',
-    ['Model X (net 0.7)', 'Model Y (net about 0.42)', 'They are equal', 'Model Y (net 0.7)'],
-    'Model X (net 0.7)', 1);
+  addImageBlob_(form, buildDrinkMachineTableBlob_(), 'Table: drink machine audit (Machine A and Machine B)');
+  addMc_(form, 'Serving ratio per hour for Machine A?', ['0.9', '0.6', '0.1', '0.8'], '0.9', 1);
+  addMc_(form, 'Serving ratio per hour for Machine B?', ['0.6', '0.9', '0.1', '0.5'], '0.6', 1);
+  addMc_(form, 'Waste ratio per hour for Machine A?', ['0.1', '0.9', '0.08', '2'], '0.1', 1);
+  addMc_(form, 'Net efficiency: which machine is better for the school?',
+    ['Machine A (net 0.8)', 'Machine B (net 0.5)', 'They are equal', 'Machine B (net 0.8)'],
+    'Machine A (net 0.8)', 1);
 
-  // Extra short item to keep 15? Currently 5+3+4=12. Add 3 more aligned with make-up depth.
   form.addSectionHeaderItem().setTitle('D) Quick check');
-  addMc_(form, 'Loss ratio per hour for Model Y is closest to...', ['0.083', '0.1', '0.5', '1'], '0.083', 1);
-  addMc_(form, 'For the recycling dataset, how many terms are in the sample (N)?', ['5', '4', '6', '15'], '5', 1);
-  addMc_(form, 'Why is a pie chart useful for waste categories that add to 100%?',
+  addMc_(form, 'Waste ratio per hour for Machine B is...', ['0.1', '0.6', '0.5', '2.5'], '0.1', 1);
+  addMc_(form, 'For the fruit dataset, how many terms are in the sample (N)?', ['5', '4', '6', '16'], '5', 1);
+  addMc_(form, 'Why is a pie chart useful for lunch choices that add to 100%?',
     ['It shows each part of the whole', 'It shows change over time', 'It compares two bars side by side', 'It only works for one number'],
     'It shows each part of the whole', 1);
 
@@ -107,51 +105,53 @@ function addImageBlob_(form, blob, title) {
   imageItem.setImage(blob);
 }
 
-function buildTermsRecyclingTableBlob_() {
-  // Dataset from make-up: 15, 22, 18, 15, 30
+function buildFruitTermsTableBlob_() {
+  // New numbers: 16, 23, 19, 16, 26 (mean 20, median 19, mode 16, range 10)
   var data = Charts.newDataTable()
     .addColumn(Charts.ColumnType.STRING, 'Term')
-    .addColumn(Charts.ColumnType.NUMBER, 'Paper collected (kg)')
-    .addRow(['Term 1', 15])
-    .addRow(['Term 2', 22])
-    .addRow(['Term 3', 18])
-    .addRow(['Term 4', 15])
-    .addRow(['Term 5', 30])
+    .addColumn(Charts.ColumnType.NUMBER, 'Fruit portions sold')
+    .addRow(['Term 1', 16])
+    .addRow(['Term 2', 23])
+    .addRow(['Term 3', 19])
+    .addRow(['Term 4', 16])
+    .addRow(['Term 5', 26])
     .build();
   var chart = Charts.newTableChart()
     .setDataTable(data)
     .setDimensions(420, 220)
     .build();
-  return chart.getAs('image/png').setName('terms_recycling_table.png');
+  return chart.getAs('image/png').setName('fruit_terms_table.png');
 }
 
-function buildScenarioTableBlob_() {
+function buildCafeteriaScenarioTableBlob_() {
   var data = Charts.newDataTable()
     .addColumn(Charts.ColumnType.STRING, 'Scenario')
     .addColumn(Charts.ColumnType.STRING, 'Choose')
-    .addRow(['Plastic bottles vs aluminum cans by grade', 'BAR / LINE / PIE ?'])
-    .addRow(['% daily waste categories (100% total)', 'BAR / LINE / PIE ?'])
-    .addRow(['Weekly electricity use over 3 months', 'BAR / LINE / PIE ?'])
+    .addRow(['Juice cups vs water bottles by grade', 'BAR / LINE / PIE ?'])
+    .addRow(['% lunch choices (pasta, salad, sandwich)', 'BAR / LINE / PIE ?'])
+    .addRow(['Weekly milk cartons sold over 3 months', 'BAR / LINE / PIE ?'])
     .build();
   var chart = Charts.newTableChart()
     .setDataTable(data)
     .setDimensions(640, 140)
     .build();
-  return chart.getAs('image/png').setName('scenario_table.png');
+  return chart.getAs('image/png').setName('cafeteria_scenario_table.png');
 }
 
-function buildSolarXYTableBlob_() {
+function buildDrinkMachineTableBlob_() {
+  // Machine A: 20 h, 18 served, 2 wasted → 0.9, 0.1, net 0.8
+  // Machine B: 25 h, 15 served, 2.5 wasted → 0.6, 0.1, net 0.5
   var data = Charts.newDataTable()
-    .addColumn(Charts.ColumnType.STRING, 'Solar panel model')
+    .addColumn(Charts.ColumnType.STRING, 'Drink machine')
     .addColumn(Charts.ColumnType.NUMBER, 'Active hours (h)')
-    .addColumn(Charts.ColumnType.NUMBER, 'Generated (kWh)')
-    .addColumn(Charts.ColumnType.NUMBER, 'Lost (kWh)')
-    .addRow(['Model X', 10, 8, 1])
-    .addRow(['Model Y', 12, 6, 1])
+    .addColumn(Charts.ColumnType.NUMBER, 'Cups served')
+    .addColumn(Charts.ColumnType.NUMBER, 'Cups wasted')
+    .addRow(['Machine A', 20, 18, 2])
+    .addRow(['Machine B', 25, 15, 2.5])
     .build();
   var chart = Charts.newTableChart()
     .setDataTable(data)
     .setDimensions(620, 120)
     .build();
-  return chart.getAs('image/png').setName('solar_xy_table.png');
+  return chart.getAs('image/png').setName('drink_machine_table.png');
 }
