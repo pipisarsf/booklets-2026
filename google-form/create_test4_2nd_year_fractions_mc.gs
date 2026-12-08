@@ -10,7 +10,7 @@ function createTest4SecondYearFractionsMC() {
   form.setDescription(
     'Review quiz for Math II – Fractions (15 questions).\n' +
     'Topics: proper, improper and mixed numbers; convert improper to mixed; ' +
-    'add, subtract, multiply and divide fractions (PEMDAS).\n\n' +
+    'add, subtract, multiply and divide fractions (PEMDAS, including parentheses).\n\n' +
     'How to READ the fractions in this form:\n' +
     '• Upright fraction: ³⁄₇ means 3 over 7 (numerator on top, denominator below).\n' +
     '• Mixed number: 2 ⁴⁄₅ means 2 and 4/5.\n' +
@@ -52,22 +52,22 @@ function createTest4SecondYearFractionsMC() {
   addMc_(form, 'Convert ' + F_(17, 3) + ' to a mixed number.',
     [M_(5, 2, 3), M_(5, 3, 2), M_(4, 2, 3), M_(6, 2, 3)], M_(5, 2, 3), 1);
 
-  // C) Operations — 7
+  // C) Operations — 7 (more complex, like the paper; includes parentheses)
   form.addSectionHeaderItem().setTitle('C) Solve using PEMDAS (mixed number when possible)');
-  addMc_(form, '9 + ' + F_(5, 6) + ' =',
-    [M_(9, 5, 6), F_(14, 6), M_(9, 1, 6), M_(8, 5, 6)], M_(9, 5, 6), 1);
-  addMc_(form, M_(2, 1, 3) + ' + ' + M_(1, 1, 6) + ' =',
-    [M_(3, 1, 2), M_(3, 2, 9), M_(3, 1, 3), M_(2, 1, 2)], M_(3, 1, 2), 1);
-  addMc_(form, '(' + F_(2, 3) + ') × (' + F_(9, 10) + ') =',
-    [F_(3, 5), F_(18, 30), F_(11, 13), F_(2, 10)], F_(3, 5), 1);
-  addMc_(form, '(' + F_(3, 4) + ') ÷ (' + F_(2, 5) + ') =',
-    [M_(1, 7, 8), F_(6, 20), F_(3, 10), F_(15, 8)], M_(1, 7, 8), 1);
-  addMc_(form, '(' + F_(5, 6) + ') ÷ (' + F_(1, 3) + ') =',
-    [M_(2, 1, 2), F_(5, 18), F_(5, 2), F_(5, 9)], M_(2, 1, 2), 1);
-  addMc_(form, '(' + M_(1, 3, 5) + ') × (' + F_(5, 8) + ') =',
-    ['1', F_(8, 8), F_(15, 40), M_(1, 3, 8)], '1', 1);
-  addMc_(form, M_(4, 1, 2) + ' − ' + M_(1, 1, 3) + ' × ' + F_(3, 4) + ' =',
-    [M_(3, 1, 2), M_(2, 1, 4), '4', M_(3, 1, 4)], M_(3, 1, 2), 1);
+  addMc_(form, '8 + ' + M_(5, 2, 3) + ' =',
+    [M_(13, 2, 3), M_(13, 1, 3), M_(12, 2, 3), '40/3'], M_(13, 2, 3), 1);
+  addMc_(form, M_(3, 1, 4) + ' − ' + M_(2, 1, 3) + ' + ' + M_(4, 1, 6) + ' =',
+    [M_(5, 1, 12), M_(5, 1, 6), M_(4, 1, 12), M_(5, 5, 12)], M_(5, 1, 12), 1);
+  addMc_(form, M_(4, 1, 5) + ' − ' + M_(2, 1, 10) + ' + ' + M_(3, 3, 5) + ' =',
+    [M_(5, 7, 10), M_(5, 3, 10), M_(6, 1, 10), M_(5, 1, 5)], M_(5, 7, 10), 1);
+  addMc_(form, M_(3, 1, 5) + ' × ' + F_(5, 6) + ' =',
+    [M_(2, 2, 3), M_(3, 1, 6), '16/6', M_(2, 1, 3)], M_(2, 2, 3), 1);
+  addMc_(form, '(' + M_(2, 1, 4) + ' + ' + M_(1, 1, 2) + ') × ' + F_(2, 3) + ' =',
+    [M_(2, 1, 2), M_(2, 1, 4), '15/4', M_(3, 1, 2)], M_(2, 1, 2), 1);
+  addMc_(form, M_(5, 1, 3) + ' − ' + M_(1, 1, 2) + ' × ' + F_(2, 3) + ' =',
+    [M_(4, 1, 3), M_(2, 5, 6), M_(4, 2, 3), M_(3, 1, 3)], M_(4, 1, 3), 1);
+  addMc_(form, '(' + M_(5, 1, 2) + ' − ' + M_(2, 1, 4) + ') ÷ ' + M_(1, 1, 4) + ' =',
+    [M_(2, 3, 5), M_(2, 1, 5), '13/4', M_(3, 1, 5)], M_(2, 3, 5), 1);
 
   Logger.log('EDIT: ' + form.getEditUrl());
   Logger.log('RESPOND: ' + form.getPublishedUrl());
