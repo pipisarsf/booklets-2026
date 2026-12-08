@@ -9,7 +9,8 @@
 - Operations with fractions / mixed numbers (PEMDAS)
 
 Numbers are **different** from the paper versions. English level B.  
-Answers as mixed numbers when possible.
+Fractions are shown **upright** with Unicode (`³⁄₇`, mixed `2 ⁴⁄₅`).  
+The Form description explains how to read them and how to write valid expressions on paper (`2 4/5`, not `24/5`).
 
 ## How to create the form
 1. Open https://script.google.com → New project  
