@@ -30,9 +30,7 @@ function createTest3ThirdYearStatisticsMC() {
   // A) Recycling table — mean/median/mode/range + analysis (6)
   form.addSectionHeaderItem().setTitle('A) Recycling data — measures and analysis');
   form.addSectionHeaderItem().setTitle(
-    'Context: Paper recycled at school (kg) over 6 years: 2020: 12, 2021: 18, 2022: 15, 2023: 21, 2024: 15, 2025: 27.\n' +
-    'Paper thrown away (kg): 2020: 14, 2021: 9, 2022: 11, 2023: 13, 2024: 16, 2025: 8.\n' +
-    'Management difference = Recycled − Thrown away.'
+    'Use the table. Management difference = Recycled − Thrown away.'
   );
   addImageBlob_(form, buildRecyclingTableBlob_(), 'Table: paper recycled and thrown away (kg)');
   addMc_(form, 'Mean of paper recycled (kg)?', ['18', '15', '16.5', '21'], '18', 1);
@@ -44,6 +42,7 @@ function createTest3ThirdYearStatisticsMC() {
 
   // B) Graph choice — 3
   form.addSectionHeaderItem().setTitle('B) Choose the best graph type');
+  addImageBlob_(form, buildGraphChoiceTableBlob_(), 'Table: which graph fits each data type?');
   addMc_(form, 'Best graph for school electricity use month by month over one year?',
     ['LINE GRAPH', 'BAR GRAPH', 'PIE CHART'], 'LINE GRAPH', 1);
   addMc_(form, 'Best graph for percent share of waste types (plastic, organic, paper, other) in one day?',
@@ -54,11 +53,10 @@ function createTest3ThirdYearStatisticsMC() {
   // C) Solar panels — 3
   form.addSectionHeaderItem().setTitle('C) Solar panels — rates and net efficiency');
   form.addSectionHeaderItem().setTitle(
-    'Panel A: 24 hours, 15 kW generated, 3 kW heat loss.\n' +
-    'Panel B: 30 hours, 12 kW generated, 4.5 kW heat loss.\n' +
-    'Generation rate = energy ÷ hours. Loss rate = loss ÷ hours.\n' +
+    'Use the table. Generation rate = energy ÷ hours. Loss rate = loss ÷ hours. ' +
     'Net efficiency = generation rate − loss rate.'
   );
+  addImageBlob_(form, buildSolarTableBlob_(), 'Table: solar panel test data');
   addMc_(form, 'Generation rate of Panel A (kW per hour)?', ['0.625', '0.4', '0.5', '0.15'], '0.625', 1);
   addMc_(form, 'Net efficiency of Panel A?', ['0.5', '0.25', '0.625', '0.125'], '0.5', 1);
   addMc_(form, 'Which panel is better for the school (higher net efficiency)?',
@@ -66,9 +64,8 @@ function createTest3ThirdYearStatisticsMC() {
 
   // D) Compost + probability — 3
   form.addSectionHeaderItem().setTitle('D) Compost week and probability');
-  form.addSectionHeaderItem().setTitle(
-    'Organic waste to compost (kg): Mon 9, Tue 11, Wed 11, Thu 13, Fri 11, Sat 16, Sun 13.'
-  );
+  form.addSectionHeaderItem().setTitle('Use the compost table for the mean and the mode.');
+  addImageBlob_(form, buildCompostTableBlob_(), 'Table: organic waste to compost (kg) by day');
   addMc_(form, 'Mean daily compost (kg)?', ['12', '11', '13', '9'], '12', 1);
   addMc_(form, 'Mode of the compost data (kg)?', ['11', '13', '12', '16'], '11', 1);
   addMc_(form,
@@ -122,4 +119,54 @@ function buildRecyclingTableBlob_() {
     .setDimensions(560, 240)
     .build();
   return chart.getAs('image/png').setName('recycling_table.png');
+}
+
+function buildGraphChoiceTableBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Data to show')
+    .addColumn(Charts.ColumnType.STRING, 'Choose graph')
+    .addRow(['Electricity use month by month (1 year)', 'LINE / BAR / PIE ?'])
+    .addRow(['Percent share of waste types in one day', 'LINE / BAR / PIE ?'])
+    .addRow(['Monthly PET bottles vs aluminum cans', 'LINE / BAR / PIE ?'])
+    .build();
+  var chart = Charts.newTableChart()
+    .setDataTable(data)
+    .setDimensions(620, 140)
+    .build();
+  return chart.getAs('image/png').setName('graph_choice_table.png');
+}
+
+function buildSolarTableBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Metric')
+    .addColumn(Charts.ColumnType.NUMBER, 'Panel A')
+    .addColumn(Charts.ColumnType.NUMBER, 'Panel B')
+    .addRow(['Active hours', 24, 30])
+    .addRow(['Energy generated (kW)', 15, 12])
+    .addRow(['Heat loss (kW)', 3, 4.5])
+    .build();
+  var chart = Charts.newTableChart()
+    .setDataTable(data)
+    .setDimensions(520, 160)
+    .build();
+  return chart.getAs('image/png').setName('solar_table.png');
+}
+
+function buildCompostTableBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Day')
+    .addColumn(Charts.ColumnType.NUMBER, 'Organic waste (kg)')
+    .addRow(['Mon', 9])
+    .addRow(['Tue', 11])
+    .addRow(['Wed', 11])
+    .addRow(['Thu', 13])
+    .addRow(['Fri', 11])
+    .addRow(['Sat', 16])
+    .addRow(['Sun', 13])
+    .build();
+  var chart = Charts.newTableChart()
+    .setDataTable(data)
+    .setDimensions(420, 260)
+    .build();
+  return chart.getAs('image/png').setName('compost_table.png');
 }
