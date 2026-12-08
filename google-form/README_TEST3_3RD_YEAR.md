@@ -1,19 +1,17 @@
-# TEST 3 – Statistics (3rd year) – Google Form Quiz
+# TEST 3 – Statistics (3rd year) – Google Form Quiz (Make-up)
 
-Based on the statistics make-up (sustainability / data modeling).
+Based on `test_4_-_make_up.docx` (English Statistics make-up).
 
 ## Length
 **15 questions** (1 point each).
 
 ## Topics
-- Mean, median, mode, range (recycling data)
-- Management difference / best year
-- Choose graph type (line / pie / bar)
-- Rates and net efficiency (solar panels)
-- Compost measures + empirical probability
+- Mean, median, mode, range (paper recycling by term — table)
+- Match graph type (bar / pie / line — scenarios table)
+- Solar Model X vs Y: generation ratio, loss ratio, net efficiency (table)
 
-Numbers are **different** from the paper. English level B.  
-School sustainability context kept, with new values.
+Form description includes the school recycling-project context paragraph.  
+English level B. Data shown in tables when possible.
 
 ## How to create the form
 1. Open https://script.google.com → New project  
