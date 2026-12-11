@@ -1,0 +1,193 @@
+// TEST 3 - Statistics with graphs (vertical column charts + new school theme)
+// Charts are generated inside Apps Script (no Drive image IDs).
+// 1. script.google.com -> New project
+// 2. Delete ALL of Codigo.gs and paste THIS whole file
+// 3. Run createTest3QuizWithGraphs -> Authorize
+// 4. Copy EDIT / RESPOND from the log
+// Tip: paste from .gs / GitHub raw, NOT from a Google Doc
+
+function createTest3QuizWithGraphs() {
+  var form = FormApp.create('TEST 3 - Statistics with graphs (1st year)');
+  form.setDescription(
+    'Statistics review with a SCHOOL theme (not the same as the paper gaming examples).\n' +
+    'Classify data, read a table, a vertical bar graph, a line graph, and a pie chart.'
+  );
+  form.setIsQuiz(true);
+  form.setShuffleQuestions(false);
+  form.setProgressBar(true);
+  form.setCollectEmail(false);
+  form.setConfirmationMessage('Thanks! Uploaded graphs are reviewed by the teacher.');
+
+  form.addTextItem().setTitle('Full name').setRequired(true);
+  var course = form.addListItem();
+  course.setTitle('Course');
+  course.setChoiceValues(['1st A', '1st B']);
+  course.setRequired(true);
+
+  form.addSectionHeaderItem().setTitle('A) Qualitative or Quantitative');
+  addMc_(form, 'Favorite school subject (Math, Science, Art) is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUALITATIVE', 1);
+  addMc_(form, 'Number of books borrowed from the library is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUANTITATIVE', 1);
+  addMc_(form, 'Type of lunch chosen in the cafeteria is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUALITATIVE', 1);
+  addMc_(form, 'Time spent on homework in minutes is...', ['QUALITATIVE', 'QUANTITATIVE'], 'QUANTITATIVE', 1);
+
+  form.addSectionHeaderItem().setTitle('B) Discrete or Continuous');
+  addMc_(form, 'Number of students in a classroom is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
+  addMc_(form, 'Temperature in the science lab in degrees C is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
+  addMc_(form, 'Exact time to run 100 meters in seconds is...', ['DISCRETE', 'CONTINUOUS'], 'CONTINUOUS', 1);
+  addMc_(form, 'Number of goals scored in a school match is...', ['DISCRETE', 'CONTINUOUS'], 'DISCRETE', 1);
+
+  form.addSectionHeaderItem().setTitle('C) Science Fair points - read the TABLE');
+  form.addSectionHeaderItem().setTitle(
+    'Luna recorded her Science Fair points in a table. Look at the table below. Then answer.'
+  );
+  addImageBlob_(form, buildScienceFairTableBlob_(), 'TABLE: Luna Science Fair points');
+  addMc_(form, 'Looking at the table: total points in all five projects?', ['1250', '1200', '1300', '1150'], '1250', 2);
+  addMc_(form, 'Looking at the table: highest scoring project?', ['Robots (320)', 'Recycling (290)', 'Weather (250)', 'Plants (180)'], 'Robots (320)', 1);
+  addMc_(form, 'Looking at the table: lowest scoring project?', ['Plants (180)', 'Space (210)', 'Weather (250)', 'Recycling (290)'], 'Plants (180)', 1);
+  addMc_(form, 'Looking at the table: how many more points in Robots than Plants?', ['140', '120', '160', '100'], '140', 2);
+  addMc_(form, 'Science Fair points are...', ['Quantitative and discrete', 'Qualitative', 'Quantitative and continuous', 'Neither'], 'Quantitative and discrete', 1);
+
+  form.addSectionHeaderItem().setTitle('D) Analyze the VERTICAL bar graph - cafeteria survey');
+  addImageBlob_(form, buildCafeteriaColumnChartBlob_(), 'Vertical bar graph: favorite cafeteria lunch');
+  addMc_(form, 'Looking at the bar graph: how many students participated in total?', ['48', '50', '45', '40'], '48', 1);
+  addMc_(form, 'Looking at the bar graph: which lunch was MOST popular?', ['Pizza', 'Pasta', 'Salad', 'Soup'], 'Pizza', 1);
+  addMc_(form, 'Looking at the bar graph: which lunch was LEAST popular?', ['Soup', 'Sandwich', 'Salad', 'Pasta'], 'Soup', 1);
+  addMc_(form, 'Looking at the bar graph: how many more students preferred Pizza over Salad?', ['5', '3', '8', '14'], '5', 2);
+
+  form.addSectionHeaderItem().setTitle('E) Analyze the LINE GRAPH - library books borrowed');
+  addImageBlob_(form, buildLibraryLineChartBlob_(), 'Line graph: books borrowed from the school library');
+  addMc_(form, 'Looking at the line graph: in which month were the most books borrowed?', ['Sep', 'Aug', 'May', 'Jun'], 'Sep', 1);
+  addMc_(form, 'Looking at the line graph: about how many books in September?', ['95', '80', '70', '40'], '95', 1);
+  addMc_(form, 'Looking at the line graph: the overall trend from Apr to Sep is...', ['Increasing', 'Decreasing', 'Constant', 'Impossible to tell'], 'Increasing', 1);
+  addMc_(form, 'Looking at the line graph: books borrowed in April were about...', ['40', '55', '70', '95'], '40', 1);
+
+  form.addSectionHeaderItem().setTitle('F) Analyze the PIE CHART - class trip votes');
+  addImageBlob_(form, buildClassTripPieChartBlob_(), 'Pie chart: votes for the class trip');
+  addMc_(form, 'Looking at the pie chart: which destination got the MOST votes?', ['Museum', 'Zoo', 'Park', 'Beach'], 'Museum', 1);
+  addMc_(form, 'Looking at the pie chart: which destination got the FEWEST votes?', ['Beach', 'Park', 'Zoo', 'Museum'], 'Beach', 1);
+  addMc_(form, 'Looking at the pie chart: Museum and Zoo together are about what share?', ['More than half', 'Less than half', 'Exactly one quarter', 'Almost none'], 'More than half', 2);
+
+  form.addSectionHeaderItem().setTitle('G) Choose the best graph type');
+  addMc_(form, 'Best graph to compare votes for 5 cafeteria meals?', ['BAR GRAPH', 'LINE GRAPH', 'PIE CHART'], 'BAR GRAPH', 1);
+  addMc_(form, 'Best graph to track library books borrowed over months?', ['LINE GRAPH', 'BAR GRAPH', 'PIE CHART'], 'LINE GRAPH', 1);
+  addMc_(form, 'Best graph to show how class trip votes are shared among destinations?', ['PIE CHART', 'BAR GRAPH', 'LINE GRAPH'], 'PIE CHART', 1);
+
+  Logger.log('EDIT: ' + form.getEditUrl());
+  Logger.log('RESPOND: ' + form.getPublishedUrl());
+  Logger.log('FORM_ID: ' + form.getId());
+}
+
+function addMc_(form, title, options, correct, points) {
+  var item = form.addMultipleChoiceItem();
+  item.setTitle(title);
+  item.setRequired(true);
+  item.setPoints(points || 1);
+  // Shuffle options so the correct answer is not always first.
+  var shuffled = options.slice();
+  for (var i = shuffled.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = shuffled[i];
+    shuffled[i] = shuffled[j];
+    shuffled[j] = tmp;
+  }
+  item.setChoices(shuffled.map(function (opt) {
+    return item.createChoice(opt, opt === correct);
+  }));
+}
+
+function addImageBlob_(form, blob, title) {
+  var imageItem = form.addImageItem();
+  imageItem.setTitle(title);
+  imageItem.setImage(blob);
+}
+
+function scienceFairDataTable_() {
+  return Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Project')
+    .addColumn(Charts.ColumnType.NUMBER, 'Points')
+    .addRow(['Plants', 180])
+    .addRow(['Robots', 320])
+    .addRow(['Weather', 250])
+    .addRow(['Space', 210])
+    .addRow(['Recycling', 290])
+    .build();
+}
+
+function buildScienceFairTableBlob_() {
+  var chart = Charts.newTableChart()
+    .setDataTable(scienceFairDataTable_())
+    .setDimensions(520, 220)
+    .build();
+  return chart.getAs('image/png').setName('science_fair_table.png');
+}
+
+// Vertical bars = ColumnChart (BarChart in Apps Script is horizontal)
+function buildCafeteriaColumnChartBlob_() {
+  // Category order is mixed on purpose (NOT sorted high to low).
+  var rows = [
+    ['Salad', 9],
+    ['Pizza', 14],
+    ['Soup', 6],
+    ['Pasta', 11],
+    ['Sandwich', 8]
+  ];
+  var dataBuilder = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Lunch')
+    .addColumn(Charts.ColumnType.NUMBER, 'Students');
+  rows.forEach(function (row) {
+    dataBuilder.addRow(row);
+  });
+  var chart = Charts.newColumnChart()
+    .setDataTable(dataBuilder.build())
+    .setTitle('Favorite cafeteria lunch')
+    .setXAxisTitle('Lunch choice')
+    .setYAxisTitle('Number of students')
+    .setLegendPosition(Charts.Position.NONE)
+    .setDimensions(700, 420)
+    .build();
+  return chart.getAs('image/png').setName('cafeteria_column_chart.png');
+}
+
+function buildLibraryLineChartBlob_() {
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Month')
+    .addColumn(Charts.ColumnType.NUMBER, 'Books')
+    .addRow(['Apr', 40])
+    .addRow(['May', 55])
+    .addRow(['Jun', 60])
+    .addRow(['Jul', 70])
+    .addRow(['Aug', 80])
+    .addRow(['Sep', 95])
+    .build();
+  var chart = Charts.newLineChart()
+    .setDataTable(data)
+    .setTitle('Books borrowed from the school library')
+    .setXAxisTitle('Month')
+    .setYAxisTitle('Books borrowed')
+    .setLegendPosition(Charts.Position.NONE)
+    .setDimensions(700, 420)
+    .setPointStyle(Charts.PointStyle.MEDIUM)
+    .build();
+  return chart.getAs('image/png').setName('library_line_chart.png');
+}
+
+function buildClassTripPieChartBlob_() {
+  // Same layout/colors as before, but integer percentages that total exactly 100.
+  // Order matches Google Charts slices: Park (blue), Museum (red), Beach (orange), Zoo (green).
+  var data = Charts.newDataTable()
+    .addColumn(Charts.ColumnType.STRING, 'Destination')
+    .addColumn(Charts.ColumnType.NUMBER, 'Percent')
+    .addRow(['Park', 18])
+    .addRow(['Museum', 41])
+    .addRow(['Beach', 14])
+    .addRow(['Zoo', 27])
+    .build();
+  var chart = Charts.newPieChart()
+    .setDataTable(data)
+    .setTitle('Votes for the class trip')
+    .setLegendPosition(Charts.Position.RIGHT)
+    .setOption('pieSliceText', 'percentage')
+    .setDimensions(700, 420)
+    .build();
+  return chart.getAs('image/png').setName('class_trip_pie_chart.png');
+}
