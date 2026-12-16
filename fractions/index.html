@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEST 4 – Fractions (C)</title>
+<style>
+  :root { --ink: #161616; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e4e1db;
+    color: var(--ink);
+    font-family: "Liberation Sans", "Noto Sans", Arial, Helvetica, sans-serif;
+  }
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 18px;
+    background: #1f3d32;
+    color: #f4f1ea;
+    font-family: "Liberation Sans", "Noto Sans", Arial, Helvetica, sans-serif;
+  }
+  .bar p { margin: 0; font-size: 14px; line-height: 1.35; }
+  .bar a {
+    flex: none;
+    background: #f4f1ea;
+    color: #1f3d32;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 4px;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 18px auto 28px;
+    background: #fff;
+    padding: 11mm 13mm 12mm;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.16);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 58px;
+    align-items: start;
+  }
+  .course {
+    font-weight: 700;
+    font-size: 13.5pt;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: baseline;
+    margin-top: 5px;
+    font-size: 12.5pt;
+  }
+  .meta > span:first-child { grid-column: 1; justify-self: start; }
+  .name { grid-column: 2; }
+  .crest {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 54px;
+    height: auto;
+    justify-self: end;
+  }
+  .rule {
+    border: 0;
+    border-top: 1.4px solid #111;
+    margin: 7px 0 0;
+  }
+  h1 {
+    text-align: center;
+    font-size: 14.5pt;
+    font-weight: 700;
+    margin: 4mm 0 2.5mm;
+    letter-spacing: 0.01em;
+  }
+  .criteria {
+    position: relative;
+    margin: 0 6mm 0;
+    min-height: 36mm;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .criteria-body {
+    position: relative;
+    padding: 5.2mm 7mm 4mm 9mm;
+  }
+  .criteria h2 {
+    text-align: center;
+    font-size: 12.5pt;
+    margin: 0 0 2.2mm;
+  }
+  .criteria ul {
+    margin: 0;
+    padding: 0 0 0 4.5mm;
+    font-size: 11pt;
+    line-height: 1.38;
+  }
+  .criteria li { margin: 0; }
+  h3 {
+    font-size: 13pt;
+    margin: 4.2mm 0 2.6mm;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10mm;
+    row-gap: 4.6mm;
+    margin: 0 4mm 0 8mm;
+  }
+  .q, .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 3.5mm;
+    font-size: 14pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lab {
+    font-weight: 700;
+    width: 1.5em;
+    flex: none;
+  }
+  .line {
+    display: inline-block;
+    width: 38mm;
+    border-bottom: 1.15px solid #222;
+    height: 0.95em;
+    flex: none;
+  }
+  .stack {
+    margin: 0 6mm 0 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 4.2mm;
+  }
+  .ops {
+    margin: 0 2mm 0 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+  }
+  .ops .line { width: 32mm; }
+  .mixed, .frac {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .mixed { gap: 1.5mm; }
+  .whole { font-size: 15pt; line-height: 1; }
+  .frac {
+    flex-direction: column;
+    line-height: 1;
+    margin: 0 0.4mm;
+  }
+  .frac .n, .frac .d {
+    display: block;
+    text-align: center;
+    padding: 0 1.6mm;
+    font-size: 13.5pt;
+    line-height: 1.05;
+  }
+  .frac .n { border-bottom: 1.35px solid #111; padding-bottom: 0.4mm; }
+  .frac .d { padding-top: 0.5mm; }
+  .op { font-size: 15pt; line-height: 1; padding: 0 0.4mm; }
+  @media print {
+    body { background: #fff; }
+    .bar { display: none !important; }
+    .sheet {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+  @page { size: A4; margin: 11mm 14mm 10mm; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <p>Forma C, para revisar en pantalla. Las formas A y B no cambian. Cuando esté bien, descargá el PDF.</p>
+    <a href="test.pdf" download>Descargar PDF</a>
+  </div>
+  <article class="sheet">
+    <header class="head">
+      <div class="course">Math II – 2026</div>
+      <div class="meta"><span>Date:</span><span class="name">Complete name:</span></div>
+      <img class="crest" src="crest.png" alt="St. Patrick's School">
+    </header>
+    <hr class="rule">
+    <h1>TEST 4 – Fractions (C)</h1>
+    <section class="criteria">
+      <svg class="frame" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="none" stroke="#1a1a1a" stroke-width="2.4" vector-effect="non-scaling-stroke"
+          d="M8,20 C28,8 42,32 62,20 C82,8 96,32 116,20 C136,8 150,32 170,20 C190,8 204,32 224,20 C244,8 258,32 278,20 C298,8 312,32 332,20 C352,8 366,32 386,20 C406,8 420,32 440,20 C460,8 474,32 494,20 C514,8 528,32 548,20 C568,8 582,32 602,20 C622,8 636,32 656,20 C676,8 690,32 710,20 C730,8 744,32 764,20 C784,8 798,32 818,20 C838,8 852,32 872,20 C892,8 906,32 926,20 C946,8 960,32 980,20 L992,20 L992,230 C972,242 958,218 938,230 C918,242 904,218 884,230 C864,242 850,218 830,230 C810,242 796,218 776,230 C756,242 742,218 722,230 C702,242 688,218 668,230 C648,242 634,218 614,230 C594,242 580,218 560,230 C540,242 526,218 506,230 C486,242 472,218 452,230 C432,242 418,218 398,230 C378,242 364,218 344,230 C324,242 310,218 290,230 C270,242 256,218 236,230 C216,242 202,218 182,230 C162,242 148,218 128,230 C108,242 94,218 74,230 C54,242 40,218 20,230 L8,230 Z"/>
+      </svg>
+      <div class="criteria-body">
+        <h2>Evaluation Criteria</h2>
+        <ul>
+          <li>Understanding of mathematical concepts</li>
+          <li>Correct use of procedures</li>
+          <li>Accuracy in calculations</li>
+          <li>All work and calculations clearly shown</li>
+          <li>Neat presentation, legible handwriting, written in pencil on squared paper</li>
+        </ul>
+      </div>
+    </section>
+
+    <h3>1. &nbsp;Write proper, improper or mixed.</h3>
+    <div class="cols">
+      <div class="q"><span class="lab">a)</span><span class="frac"><span class="n">3</span><span class="d">5</span></span><span class="line"></span></div>
+      <div class="q"><span class="lab">d)</span><span class="frac"><span class="n">14</span><span class="d">9</span></span><span class="line"></span></div>
+      <div class="q"><span class="lab">b)</span><span class="frac"><span class="n">9</span><span class="d">4</span></span><span class="line"></span></div>
+      <div class="q"><span class="lab">e)</span><span class="frac"><span class="n">7</span><span class="d">3</span></span><span class="line"></span></div>
+      <div class="q"><span class="lab">c)</span><span class="mixed"><span class="whole">1</span><span class="frac"><span class="n">3</span><span class="d">8</span></span></span><span class="line"></span></div>
+      <div class="q"><span class="lab">f)</span><span class="frac"><span class="n">6</span><span class="d">11</span></span><span class="line"></span></div>
+    </div>
+
+    <h3>2. &nbsp;Convert each improper fraction into a mixed number.</h3>
+    <div class="stack">
+      <div class="row"><span class="lab">a)</span><span class="frac"><span class="n">14</span><span class="d">3</span></span><span class="line"></span></div>
+      <div class="row"><span class="lab">b)</span><span class="frac"><span class="n">21</span><span class="d">4</span></span><span class="line"></span></div>
+      <div class="row"><span class="lab">c)</span><span class="frac"><span class="n">25</span><span class="d">6</span></span><span class="line"></span></div>
+    </div>
+
+    <h3>3. &nbsp;Solve using PEMDAS. Show your calculations.</h3>
+    <div class="ops">
+      <div class="row">
+        <span class="lab">a)</span>
+        <span>10</span><span class="op">+</span>
+        <span class="mixed"><span class="whole">2</span><span class="frac"><span class="n">3</span><span class="d">8</span></span></span>
+        <span class="op">=</span><span class="line"></span>
+      </div>
+      <div class="row">
+        <span class="lab">b)</span>
+        <span class="mixed"><span class="whole">4</span><span class="frac"><span class="n">1</span><span class="d">2</span></span></span>
+        <span class="op">−</span>
+        <span class="mixed"><span class="whole">2</span><span class="frac"><span class="n">3</span><span class="d">4</span></span></span>
+        <span class="op">+</span>
+        <span class="mixed"><span class="whole">1</span><span class="frac"><span class="n">1</span><span class="d">6</span></span></span>
+        <span class="op">=</span><span class="line"></span>
+      </div>
+      <div class="row">
+        <span class="lab">c)</span>
+        <span class="frac"><span class="n">3</span><span class="d">4</span></span>
+        <span class="op">:</span>
+        <span class="frac"><span class="n">9</span><span class="d">8</span></span>
+        <span class="op">=</span><span class="line"></span>
+      </div>
+      <div class="row">
+        <span class="lab">d)</span>
+        <span class="mixed"><span class="whole">2</span><span class="frac"><span class="n">1</span><span class="d">2</span></span></span>
+        <span class="op">−</span>
+        <span class="mixed"><span class="whole">1</span><span class="frac"><span class="n">1</span><span class="d">5</span></span></span>
+        <span class="op">*</span>
+        <span class="frac"><span class="n">5</span><span class="d">3</span></span>
+        <span class="op">=</span><span class="line"></span>
+      </div>
+    </div>
+  </article>
+</body>
+</html>
